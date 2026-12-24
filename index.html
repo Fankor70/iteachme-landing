@@ -148,6 +148,13 @@ form input:not([type="checkbox"]):focus, form select:focus, form textarea:focus 
 .err { display: block; color: var(--error); font-weight: 500; font-size: 1rem; }
 .check { display: flex; gap: .75rem; align-items: flex-start; }
 .check input[type="checkbox"] { width: 1.6rem; height: 1.6rem; flex: none; margin: 0; accent-color: var(--main); }
+.data { margin: .6rem 0 0 2.35rem; }
+.data summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--dark); font-weight: 500; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: .2em; }
+.data summary::-webkit-details-marker { display: none; }
+.data summary::after { content: ""; width: .5rem; height: .5rem; border: solid; border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
+.data[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.data dl { display: grid; grid-template-columns: 9rem 1fr; gap: .6rem 1rem; margin: .4rem 0 0; padding: 1.1rem 1.25rem; background: var(--soft); border-radius: 1.25rem; font-size: 1rem; line-height: 1.45; }
+.data dt { font-weight: 700; } .data dd { margin: 0; overflow-wrap: anywhere; }
 button:disabled { opacity: .6; cursor: wait; }
 [hidden] { display: none !important; }
 
@@ -211,6 +218,9 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   h1 .hand { margin-left: .2em; }
   form, .grid4 { grid-template-columns: minmax(0, 1fr); }
   .nums p { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .data { margin-left: 0; }
+  .data dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .data dd { margin-bottom: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -422,6 +432,17 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
       <div class="full">
         <label class="check"><input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="e-consent"> <span data-t="ok">Согласен на обработку персональных данных</span></label>
         <span class="err" id="e-consent"></span>
+        <!-- ЧЕРНОВИК: текст должен утвердить фонд. Переводы ниже, ключи c0–c12 -->
+        <details class="data"><summary data-t="c0">Что будет с моими данными</summary>
+          <dl>
+            <dt data-t="c1">Кто отвечает</dt><dd><span data-t="c2">Общественный фонд «ITeachMe» центр развития компетенций, БИН 200340016068, Алматы, ул. Рыскулбекова, 28/5.</span></dd>
+            <dt data-t="c3">Что собираем</dt><dd><span data-t="c4">ФИО, телефон, почту, город, направление и то, что вы сами напишете о себе.</span></dd>
+            <dt data-t="c5">Зачем</dt><dd><span data-t="c6">Чтобы рассмотреть заявку, связаться с вами и записать на обучение.</span></dd>
+            <dt data-t="c7">Где хранятся</dt><dd><span data-t="c8">В Google Таблице, доступ есть только у сотрудников, которые работают с заявками. Серверы Google могут находиться за пределами Казахстана.</span></dd>
+            <dt data-t="c9">Кто ещё увидит</dt><dd><span data-t="c10">Никто: другим компаниям не передаём и нигде не публикуем.</span></dd>
+            <dt data-t="c11">Как долго</dt><dd><span data-t="c12">Пока фонд рассматривает заявку и идёт ваше обучение. Передумали раньше? Напишите нам, и мы удалим данные в течение 15 рабочих дней:</span> <a href="mailto:iteachme2020@gmail.com">iteachme2020@gmail.com</a></dd>
+          </dl>
+        </details>
       </div>
       <div class="full"><button class="btn" id="send" data-t="send">Отправить заявку</button> <p class="err" id="msg" role="alert"></p></div>
     </form>
@@ -532,6 +553,7 @@ const TEXT = {
     f5: "Бағыт",
     pick: "Таңдаңыз",
     f6: "Өзіңіз туралы қысқаша (міндетті емес)",
+    c0: "Деректеріме не болады", c1: "Кім жауапты", c2: "«ITeachMe» құзыреттерді дамыту орталығы қоғамдық қоры, БСН 200340016068, Алматы, Рысқұлбеков к-сі, 28/5.", c3: "Не жинаймыз", c4: "Аты-жөні, телефон, пошта, қала, бағыт және өзіңіз туралы жазғаныңыз.", c5: "Не үшін", c6: "Өтінімді қарау, сізбен хабарласу және оқуға жазу үшін.", c7: "Қайда сақталады", c8: "Google Кестеде, оны тек өтінімдермен жұмыс істейтін қызметкерлер аша алады. Google серверлері Қазақстаннан тыс жерде болуы мүмкін.", c9: "Тағы кім көреді", c10: "Ешкім: басқа компанияларға бермейміз және еш жерде жарияламаймыз.", c11: "Қанша уақыт", c12: "Қор өтінімді қарап, сіз оқып жүрген кезде. Ертерек бас тартқыңыз келсе, бізге жазыңыз, деректерді 15 жұмыс күні ішінде жоямыз:",
     ok: "Жеке деректерімді өңдеуге келісемін",
     send: "Өтінімді жіберу",
     done1: "Қор оны қарап, сізбен телефон немесе пошта арқылы хабарласады.",
@@ -608,6 +630,7 @@ const TEXT = {
     f5: "Course",
     pick: "Choose",
     f6: "Briefly about yourself (optional)",
+    c0: "What happens to my data", c1: "Who is responsible", c2: "ITeachMe Competence Development Centre Public Foundation, BIN 200340016068, 28/5 Ryskulbekov St, Almaty.", c3: "What we collect", c4: "Your name, phone, email, city, course and whatever you write about yourself.", c5: "Why", c6: "To review your application, contact you and enrol you in a course.", c7: "Where it is kept", c8: "In a Google Sheet that only staff who handle applications can open. Google servers may be outside Kazakhstan.", c9: "Who else sees it", c10: "No one: we do not pass it to other companies or publish it.", c11: "For how long", c12: "While the foundation reviews your application and you study. Changed your mind earlier? Write to us and we will delete the data within 15 working days:",
     ok: "I agree to the processing of my personal data",
     send: "Send application",
     done1: "The foundation will review it and contact you by phone or email.",
