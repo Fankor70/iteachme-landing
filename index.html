@@ -78,6 +78,9 @@ h1 .hand { display: block; width: max-content; font: 700 clamp(3.8rem, 9.6vw, 8.
 /* Список языков в меню */
 .lang { font: 500 1rem/1.3 var(--text); border: 2px solid; width: auto; flex: none; margin: 0; padding: .7rem .8rem; border-radius: 99px; background: var(--ink); color: #fff; border-color: #8d88ad; }
 .lang option { background: #fff; color: var(--ink); }
+.crm { flex: none; padding: .7rem 1.1rem; border: 2px solid var(--mint); border-radius: 99px; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.crm + .btn { flex: none; white-space: nowrap; }
+.crm:hover { background: var(--mint); color: var(--ink); }
 select.lang:focus { outline: 0; border-color: var(--mint); }
 
 /* ---------- Две плашки внахлёст ---------- */
@@ -202,6 +205,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   .brand b { font-size: 1.2rem; }
   .bar .logo { width: 2.75rem; height: 2.75rem; font-size: 1.1rem; }
   .bar .btn { order: 4; width: 100%; padding: .85rem 1rem; }
+  .crm { order: 5; width: 100%; text-align: center; }
   .bar nav { justify-content: space-between; font-size: clamp(.9375rem, 4.5vw, 1.0625rem); }
   .bar nav a { padding-inline: .15rem; }
   h1 .hand { margin-left: .2em; }
@@ -693,6 +697,25 @@ el('form').onsubmit = async e => {
   el('send').disabled = false;
   el('send').textContent = t('send');
 };
+
+// КНОПКА CRM. Появляется только в браузере сотрудника, который перешёл сюда из самой CRM.
+// Адреса тут нет, есть лишь его контрольная сумма: по ней отсеиваем поддельные ссылки
+const CRM_SUM = '0d68f3bba22c069c7349b27e1f5f278564fa7dc8e3347ba4b112bc978ef984ed';
+async function staff() {
+  try {
+    const from = location.hash.startsWith('#crm=') ? decodeURIComponent(location.hash.slice(5)) : '';
+    if (from) history.replaceState(null, '', location.pathname);      // убираем адрес из строки браузера
+    const url = from || localStorage.getItem('crm');
+    if (!url) return;
+    const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url)))].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (sum !== CRM_SUM) { if (!from) localStorage.removeItem('crm'); return; }
+    localStorage.setItem('crm', url);
+    const a = document.createElement('a');
+    a.className = 'crm'; a.href = url; a.textContent = 'CRM';
+    el('lang').after(a);
+  } catch {}
+}
+staff();
 
 if (lang !== 'ru') setLang(lang);
 askCrm();
