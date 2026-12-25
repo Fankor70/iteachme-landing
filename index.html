@@ -83,6 +83,14 @@ h1 .hand { display: block; width: max-content; font: 700 clamp(3.8rem, 9.6vw, 8.
 .crm:hover { background: var(--mint); color: var(--ink); }
 select.lang:focus { outline: 0; border-color: var(--mint); }
 
+/* Тумблер языка на компьютере. На телефоне вместо него список */
+.switch { position: relative; flex: none; display: none; grid-template-columns: 1fr 1fr; padding: .2rem; border: 2px solid #8d88ad; border-radius: 99px; background: var(--ink); }
+.switch::before { content: ""; position: absolute; inset: .2rem 50% .2rem .2rem; border-radius: 99px; background: #fff; transition: transform .2s; }
+:lang(kk) .switch::before { transform: translateX(100%); }
+.switch button { position: relative; min-width: 2.9rem; min-height: 2.5rem; padding: 0 .6rem; border: 0; border-radius: 99px; background: none; color: #fff; font: 700 1rem/1 var(--text); cursor: pointer; }
+.switch [aria-pressed=true] { color: var(--ink); }
+@media (min-width: 701px) { .switch { display: grid; } select.lang { display: none; } }
+
 /* ---------- Две плашки внахлёст ---------- */
 .panels { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: -7.5rem; z-index: 2; }
 .panel { border-radius: 2rem; padding: clamp(1.75rem, 4vw, 3rem); color: #fff; display: grid; gap: 1.1rem; align-content: start; }
@@ -178,7 +186,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
 @media (max-width: 1150px) {
   .bar { flex-wrap: wrap; }
   .bar nav { order: 3; width: 100%; margin: 0; }
-  .lang { margin-left: auto; }
+  .lang, .switch { margin-left: auto; }
   .shade { background: linear-gradient(90deg, #0f0e2be6 45%, #0f0e2b1a); }
 }
 @media (max-width: 980px) {
@@ -222,7 +230,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   .data dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .data dd { margin-bottom: .7rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .switch::before { transition: none; } }
 
 /* Логотип фонда, картинка зашита прямо в код. Строка длинная, не трогай */
 .logo{background:#fff url(data:image/webp;base64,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) center/88% no-repeat}
@@ -288,6 +296,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
         <a href="#fond" data-t="nav3">О фонде</a>
       </nav>
       <select class="lang" id="lang" aria-label="Язык / Тіл"><option value="ru">Русский</option><option value="kz">Қазақша</option></select>
+      <span class="switch" id="switch" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" lang="ru" title="Русский" aria-pressed="true">RU</button><button type="button" data-l="kz" lang="kk" title="Қазақша" aria-pressed="false">KZ</button></span>
       <a class="btn" href="#apply" data-t="apply">Подать заявку</a>
     </div>
     <div class="title">
@@ -577,12 +586,14 @@ parts.forEach(e => TEXT.ru[e.dataset.t] = e.textContent);   // запомина�
 let lang = 'ru', doneId = 0;
 try { if (TEXT[localStorage.getItem('lang')]) lang = localStorage.getItem('lang'); } catch {}
 const t = key => TEXT[lang][key];
+const langs = document.querySelectorAll('#switch button');
 
 function setLang(l) {
   lang = l;
   try { localStorage.setItem('lang', l); } catch {}
   document.documentElement.lang = l === 'kz' ? 'kk' : l;
   el('lang').value = l;
+  langs.forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   parts.forEach(e => e.textContent = t(e.dataset.t));
   FIELDS.forEach(id => { if (el('e-' + id).textContent) show(id, problem(id)); });   // ошибки тоже переводим
   el('msg').textContent = '';
@@ -610,7 +621,8 @@ function show(id, text) {
   el(id).setAttribute('aria-invalid', text ? 'true' : 'false');
 }
 
-el('lang').onchange = e => setLang(e.target.value);
+el('lang').onchange = e => setLang(e.target.value);         // список на телефоне
+langs.forEach(b => b.onclick = () => setLang(b.dataset.l));   // тумблер на компьютере
 
 // Начал исправлять поле: убираем ошибку
 FIELDS.forEach(id => el(id).addEventListener('input', () => show(id, '')));
@@ -658,7 +670,7 @@ async function staff() {
     localStorage.setItem('crm', url);
     const a = document.createElement('a');
     a.className = 'crm'; a.href = url; a.textContent = 'CRM';
-    el('lang').after(a);
+    el('switch').after(a);
   } catch {}
 }
 staff();
