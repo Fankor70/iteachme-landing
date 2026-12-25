@@ -140,6 +140,22 @@ section { position: relative; padding-block: clamp(4rem, 8vw, 6.5rem); }
 .nums p { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.25rem; align-items: center; background: var(--soft); border-radius: 1.6rem; padding: 1rem 1.6rem; }
 .nums b { font: 700 3.2rem/1.1 var(--head); color: var(--main); white-space: nowrap; }
 
+/* ---------- Что получите и частые вопросы ---------- */
+.more { background: var(--soft); }
+.more .wrap { display: grid; grid-template-columns: 1fr 1.35fr; gap: 3rem 4.5rem; align-items: start; }
+.more h2 { margin-bottom: 1.5rem; }
+.gets { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.gets li { position: relative; padding-left: 2.5rem; font-weight: 500; }
+.gets li::before { content: ""; position: absolute; left: .45rem; top: .15rem; width: .55rem; height: 1.05rem; border: solid var(--main); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.q { background: #fff; border-radius: 1.25rem; padding: 0 1.4rem; }
+.q + .q { margin-top: .75rem; }
+.q summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; padding-block: .9rem; font-weight: 700; line-height: 1.35; cursor: pointer; list-style: none; }
+.q summary::-webkit-details-marker { display: none; }
+.q summary::after { content: ""; flex: none; width: .6rem; height: .6rem; border: solid var(--main); border-width: 0 3px 3px 0; transform: translateY(-.15rem) rotate(45deg); }
+.q[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.q p { padding-bottom: 1.2rem; color: var(--dim); }
+.q a { color: var(--dark); }
+
 /* ---------- Форма ---------- */
 .apply { background: var(--main); color: #fff; overflow: hidden; }
 .apply .wrap { display: grid; grid-template-columns: 1fr 1.55fr; gap: 2rem 4rem; align-items: start; }
@@ -148,6 +164,10 @@ form, #done, #shut { background: #fff; color: var(--ink); border-radius: 2rem; p
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 .full { grid-column: 1 / -1; }
 #done h3, #shut h3 { margin-bottom: .6rem; }
+fieldset { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
+fieldset + fieldset { padding-top: 1.4rem; border-top: 2px solid var(--soft); }
+legend { float: left; grid-column: 1 / -1; padding: 0; font: 700 1.35rem/1.2 var(--head); text-transform: uppercase; }
+.hint { display: block; margin-top: .3rem; font-size: 1rem; font-weight: 400; color: var(--dim); }
 form label { display: block; font-weight: 500; }
 .apply input, .apply select, textarea { display: block; width: 100%; margin-top: .35rem; padding: .85rem 1rem; font: 400 1.0625rem/1.4 var(--text); color: var(--ink); background: #fff; border: 2px solid #8d88ad; border-radius: 1rem; }
 form [aria-invalid="true"] { border-color: var(--error); }
@@ -190,7 +210,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   .shade { background: linear-gradient(90deg, #0f0e2be6 45%, #0f0e2b1a); }
 }
 @media (max-width: 980px) {
-  .panels, .about, .apply .wrap { grid-template-columns: minmax(0, 1fr); }
+  .panels, .about, .more .wrap, .apply .wrap { grid-template-columns: minmax(0, 1fr); }
   .panel.night { padding-bottom: 3.75rem; }
   .panel.bright { margin: -2rem 0 0; }
   .courses { padding-top: 4.5rem; }
@@ -224,7 +244,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   .bar nav { justify-content: space-between; font-size: clamp(.9375rem, 4.5vw, 1.0625rem); }
   .bar nav a { padding-inline: .15rem; }
   h1 .hand { margin-left: .2em; }
-  form, .grid4 { grid-template-columns: minmax(0, 1fr); }
+  form, fieldset, .grid4 { grid-template-columns: minmax(0, 1fr); }
   .nums p { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .data { margin-left: 0; }
   .data dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -316,7 +336,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   </div>
   <div class="panel bright">
     <h2 data-t="join">Запишитесь на бесплатное обучение</h2>
-    <p data-t="need">Понадобятся только контакты и город.</p>
+    <p data-t="need">Анкета короткая, на неё хватит пары минут.</p>
     <div class="call">
       <div class="phones">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0f0e2b"/><path d="M17 13l4 1 2 6-3 3c1.500 3 3 4.500 6 6l3-3 6 2 1 4c0 2-1.500 4-4 4-9 0-19-10-19-19 0-2.500 2-4 4-4z" fill="#fff"/></svg>
@@ -413,12 +433,37 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   </div>
 </section>
 
+<section class="more" id="faq" aria-labelledby="h-get">
+  <div class="wrap">
+    <div>
+      <h2 id="h-get" data-t="get">Что вы получите</h2>
+      <ul class="gets">
+        <li data-t="r1">Живые онлайн-занятия с преподавателями</li>
+        <li data-t="r2">Практику и разбор домашних заданий</li>
+        <li data-t="r3">Обучение с самых основ</li>
+        <li data-t="r4">Готовый проект для портфолио</li>
+        <li data-t="r5">Сурдоперевод на занятиях</li>
+        <li data-t="r6">Подготовку к стажировке и работе</li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-t="faq">Частые вопросы</h2>
+      <details class="q"><summary data-t="q1">Обучение точно бесплатное?</summary><p><span data-t="a1">Да, платить за обучение не нужно.</span></p></details>
+      <details class="q"><summary data-t="q2">Достаточно заполнить анкету?</summary><p><span data-t="a2">Нет, это первый шаг. Потом будет тест на компьютерную грамотность и короткое онлайн-интервью.</span></p></details>
+      <details class="q"><summary data-t="q3">Я плохо пользуюсь компьютером. Можно мне?</summary><p><span data-t="a3">Да. Сначала посмотрите бесплатный видеокурс фонда, а потом сдавайте тест:</span> <a href="https://iteachme.kz/computer/ru" target="_blank" rel="noopener">на русском</a>, <a href="https://iteachme.kz/computer/kaz" target="_blank" rel="noopener" lang="kk">қазақша</a></p></details>
+      <details class="q"><summary data-t="q4">Можно учиться из другого города или села?</summary><p><span data-t="a4">Да, все занятия онлайн. Нужен только интернет.</span></p></details>
+      <details class="q"><summary data-t="q5">На каком языке идут занятия?</summary><p><span data-t="a5">На русском и казахском, с сурдопереводом.</span></p></details>
+      <details class="q"><summary data-t="q6">Поможете найти работу?</summary><p><span data-t="a6">Поможем собрать портфолио и подготовиться к первым заданиям, стажировкам и поиску работы. Остальное зависит от вашей активности.</span></p></details>
+    </div>
+  </div>
+</section>
+
 <section class="apply" id="apply" aria-labelledby="h-apply">
   <div class="ball b5"></div>
   <div class="wrap">
     <div class="say on-dark">
       <h2 id="h-apply" data-t="apply">Подать заявку</h2>
-      <p id="note" data-t="all">Обязательны все поля, кроме «Кратко о себе». После отправки вы увидите номер заявки, а фонд свяжется с вами по телефону или почте.</p>
+      <p id="note" data-t="all">Заполните все поля. После отправки вы увидите номер заявки, а фонд свяжется с вами по телефону или почте.</p>
       <h3 data-t="ask">Вопросы по заявке</h3>
       <dl class="contact">
         <dt data-t="tels">Телефоны:</dt>
@@ -429,23 +474,34 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
     </div>
     <div>
     <form id="form" novalidate>
-      <label class="full"><span data-t="f1">ФИО</span> <input id="fio" name="fio" autocomplete="name" aria-describedby="e-fio"><span class="err" id="e-fio"></span></label>
-      <label><span data-t="f2">Телефон</span> <input id="phone" name="phone" type="tel" placeholder="+7 700 000 00 00" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
-      <label><span data-t="f3">Электронная почта</span> <input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></label>
-      <label><span data-t="f4">Город</span> <input id="city" name="city" autocomplete="address-level2" aria-describedby="e-city"><span class="err" id="e-city"></span></label>
-      <label><span data-t="f5">Направление</span>
+      <fieldset><legend data-t="g1">О вас</legend>
+        <label class="full"><span data-t="f1">ФИО</span> <input id="fio" name="fio" autocomplete="name" aria-describedby="e-fio"><span class="err" id="e-fio"></span></label>
+        <label><span data-t="f7">Возраст</span> <input id="age" name="age" inputmode="numeric" maxlength="3" aria-describedby="e-age"><span class="err" id="e-age"></span></label>
+        <label><span data-t="f4">Город</span> <input id="city" name="city" autocomplete="address-level2" aria-describedby="e-city"><span class="err" id="e-city"></span></label>
+        <label><span data-t="f8">Образование</span>
+          <select id="edu" name="edu" aria-describedby="e-edu"><option value="" data-t="pick">Выберите</option><option value="Среднее" data-t="u1">Среднее</option><option value="Колледж" data-t="u2">Колледж</option><option value="Высшее" data-t="u3">Высшее</option><option value="Сейчас учусь" data-t="u4">Сейчас учусь</option></select><span class="err" id="e-edu"></span></label>
+        <label><span data-t="f9">Есть ли инвалидность?</span>
+          <select id="disab" name="disab" aria-describedby="h-disab e-disab"><option value="" data-t="pick">Выберите</option><option value="Да" data-t="v1">Да</option><option value="Нет" data-t="v2">Нет</option><option value="Не хочу указывать" data-t="v3">Не хочу указывать</option></select><span class="hint" id="h-disab" data-t="f9h">Диагноз и группу писать не нужно.</span><span class="err" id="e-disab"></span></label>
+      </fieldset>
+      <fieldset><legend data-t="g2">Как с вами связаться</legend>
+        <label><span data-t="f2">Телефон</span> <input id="phone" name="phone" type="tel" placeholder="+7 700 000 00 00" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
+        <label><span data-t="f3">Электронная почта</span> <input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></label>
+      </fieldset>
+      <fieldset><legend data-t="g3">Обучение</legend>
+        <label class="full"><span data-t="f5">Направление</span>
         <select id="direction" name="direction" aria-describedby="e-direction">
           <option value="" data-t="pick">Выберите</option><option value="UX/UI + AI">UX/UI + AI</option><option value="CRM + AI">CRM + AI</option><option value="No Code + AI">No Code + AI</option><option value="Графический дизайн" data-t="t4">Графический дизайн</option><option value="SMM">SMM</option><option value="Мобилография" data-t="t6">Мобилография</option>
         </select><span class="err" id="e-direction"></span></label>
-      <label class="full"><span data-t="f6">Кратко о себе (необязательно)</span> <textarea id="about" name="about" rows="4" maxlength="1000" aria-describedby="e-about"></textarea><span class="err" id="e-about"></span></label>
+        <label class="full"><span data-t="f6">Кратко о себе и почему хотите учиться</span> <textarea id="about" name="about" rows="5" maxlength="1000" aria-describedby="e-about"></textarea><span class="err" id="e-about"></span></label>
+      </fieldset>
       <div class="full">
         <label class="check"><input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="e-consent"> <span data-t="ok">Согласен на обработку персональных данных</span></label>
         <span class="err" id="e-consent"></span>
-        <!-- ЧЕРНОВИК: текст должен утвердить фонд. Переводы ниже, ключи c0–c12 -->
+        <!-- ЧЕРНОВИК: текст должен утвердить фонд. Перевод ниже, ключи c0–c12 -->
         <details class="data"><summary data-t="c0">Что будет с моими данными</summary>
           <dl>
             <dt data-t="c1">Кто отвечает</dt><dd><span data-t="c2">Общественный фонд «ITeachMe» центр развития компетенций, БИН 200340016068, Алматы, ул. Рыскулбекова, 28/5.</span></dd>
-            <dt data-t="c3">Что собираем</dt><dd><span data-t="c4">ФИО, телефон, почту, город, направление и то, что вы сами напишете о себе.</span></dd>
+            <dt data-t="c3">Что собираем</dt><dd><span data-t="c4">ФИО, возраст, город, образование, телефон, почту, направление, ответ о себе и об инвалидности. Про инвалидность можно не отвечать.</span></dd>
             <dt data-t="c5">Зачем</dt><dd><span data-t="c6">Чтобы рассмотреть заявку, связаться с вами и записать на обучение.</span></dd>
             <dt data-t="c7">Где хранятся</dt><dd><span data-t="c8">В Google Таблице, доступ есть только у сотрудников, которые работают с заявками. Серверы Google могут находиться за пределами Казахстана.</span></dd>
             <dt data-t="c9">Кто ещё увидит</dt><dd><span data-t="c10">Никто: другим компаниям не передаём и нигде не публикуем.</span></dd>
@@ -487,9 +543,9 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
 const URL_SKRIPTA = 'https://script.google.com/macros/s/AKfycbyQKwsqhLpP8C_7wYGAn2Fpa9VONYHypHhHwkyTOYz6PGpJrgzBCYP8-aQVaIKncAS0/exec';   // тот же адрес на /exec, что в test-form.html
 
 const el = id => document.getElementById(id);
-const FIELDS = ['fio', 'phone', 'email', 'city', 'direction', 'about', 'consent'];
+const FIELDS = ['fio', 'age', 'city', 'edu', 'disab', 'phone', 'email', 'direction', 'about', 'consent'];   // порядок как на странице
 
-// ПЕРЕВОДЫ. Русский текст стоит в самой странице, здесь казахский и английский.
+// ПЕРЕВОДЫ. Русский текст стоит в самой странице, здесь казахский.
 // Ключ слева совпадает с data-t у элемента. Меняешь текст на странице, поправь и тут
 const TEXT = {
   ru: {
@@ -497,8 +553,11 @@ const TEXT = {
     sent: "Заявка №{id} отправлена",
     fail: "Не получилось отправить. Текст сохранился, попробуйте ещё раз.",
     eEmpty: "Заполните это поле",
-    eDir: "Выберите направление",
-    ePhone: "В номере должно быть 11 цифр",
+    eDir: "Выберите вариант",
+    eFio: "Напишите имя и фамилию буквами",
+    eAge: "Напишите возраст числом, например 25",
+    eCity: "Напишите город буквами",
+    ePhone: "Нужен номер из 11 цифр, начинается с +7 или 8",
     eMail: "Проверьте адрес, например name@example.com",
     eOk: "Без согласия заявку отправить нельзя"
   },
@@ -519,7 +578,7 @@ const TEXT = {
     live: "Оқытушылармен тікелей сабақтар, практика, үй тапсырмаларын талдау және портфолио жасауға көмек. Курс соңында жұмыс берушіге көрсетуге болатын дайын жобаңыз болады.",
     langs: "Онлайн оқытамыз: қазақ және орыс тілдерінде, сурдоаудармамен.",
     join: "Тегін оқуға жазылыңыз",
-    need: "Тек байланыс деректері мен қалаңыз керек.",
+    need: "Сауалнама қысқа, бірер минут жетеді.",
     fill: "Өтінімді толтыру",
     choose: "Бағытты таңдаңыз",
     d1: "Қолдануға ыңғайлы сайттар мен қосымшаларды жобалаймыз. Figma, прототиптер және көмекші ЖИ. Сурет сала білу міндетті емес.",
@@ -551,7 +610,7 @@ const TEXT = {
     n1: "алғашқы жеті маусымдағы өтінім",
     n2: "оқушы курсты аяқтады",
     n3: "курсты аяқтағандар жұмыс тапты",
-    all: "«Өзіңіз туралы» өрісінен басқасының бәрін толтыру міндетті. Жіберген соң өтінім нөмірін көресіз, ал қор сізбен телефон немесе пошта арқылы хабарласады.",
+    all: "Барлық өрісті толтырыңыз. Жіберген соң өтінім нөмірін көресіз, ал қор сізбен телефон немесе пошта арқылы хабарласады.",
     ask: "Өтінім бойынша сұрақтар",
     tels: "Телефондар:",
     mail: "Электрондық пошта:",
@@ -561,8 +620,19 @@ const TEXT = {
     f4: "Қала",
     f5: "Бағыт",
     pick: "Таңдаңыз",
-    f6: "Өзіңіз туралы қысқаша (міндетті емес)",
-    c0: "Деректеріме не болады", c1: "Кім жауапты", c2: "«ITeachMe» құзыреттерді дамыту орталығы қоғамдық қоры, БСН 200340016068, Алматы, Рысқұлбеков к-сі, 28/5.", c3: "Не жинаймыз", c4: "Аты-жөні, телефон, пошта, қала, бағыт және өзіңіз туралы жазғаныңыз.", c5: "Не үшін", c6: "Өтінімді қарау, сізбен хабарласу және оқуға жазу үшін.", c7: "Қайда сақталады", c8: "Google Кестеде, оны тек өтінімдермен жұмыс істейтін қызметкерлер аша алады. Google серверлері Қазақстаннан тыс жерде болуы мүмкін.", c9: "Тағы кім көреді", c10: "Ешкім: басқа компанияларға бермейміз және еш жерде жарияламаймыз.", c11: "Қанша уақыт", c12: "Қор өтінімді қарап, сіз оқып жүрген кезде. Ертерек бас тартқыңыз келсе, бізге жазыңыз, деректерді 15 жұмыс күні ішінде жоямыз:",
+    f6: "Өзіңіз туралы қысқаша және не үшін оқығыңыз келетіні",
+    f7: "Жасыңыз", f8: "Білімі", f9: "Мүгедектігіңіз бар ма?", f9h: "Диагноз бен топты жазудың қажеті жоқ.",
+    g1: "Өзіңіз туралы", g2: "Сізбен қалай байланысамыз", g3: "Оқу",
+    u1: "Орта", u2: "Колледж", u3: "Жоғары", u4: "Қазір оқып жүрмін", v1: "Иә", v2: "Жоқ", v3: "Көрсеткім келмейді",
+    get: "Сіз не аласыз", r1: "Оқытушылармен тікелей онлайн сабақтар", r2: "Практика және үй тапсырмаларын талдау", r3: "Ең негізінен бастап оқыту", r4: "Портфолиоға арналған дайын жоба", r5: "Сабақтардағы сурдоаударма", r6: "Тағылымдама мен жұмысқа дайындық",
+    faq: "Жиі қойылатын сұрақтар",
+    q1: "Оқу шынымен тегін бе?", a1: "Иә, оқу үшін ақы төлеудің қажеті жоқ.",
+    q2: "Сауалнаманы толтыру жеткілікті ме?", a2: "Жоқ, бұл бірінші қадам ғана. Одан кейін компьютерлік сауаттылық тесті және қысқа онлайн сұхбат болады.",
+    q3: "Компьютерді жақсы білмеймін. Қатыса аламын ба?", a3: "Иә. Алдымен қордың тегін бейнекурсын көріңіз, содан кейін тест тапсырыңыз:",
+    q4: "Басқа қаладан немесе ауылдан оқуға бола ма?", a4: "Иә, барлық сабақ онлайн өтеді. Тек интернет керек.",
+    q5: "Сабақ қай тілде өтеді?", a5: "Қазақ және орыс тілдерінде, сурдоаудармамен.",
+    q6: "Жұмыс табуға көмектесесіздер ме?", a6: "Портфолио жинауға, алғашқы тапсырмаларға, тағылымдамаға және жұмыс іздеуге дайындалуға көмектесеміз. Қалғаны өз белсенділігіңізге байланысты.",
+    c0: "Деректеріме не болады", c1: "Кім жауапты", c2: "«ITeachMe» құзыреттерді дамыту орталығы қоғамдық қоры, БСН 200340016068, Алматы, Рысқұлбеков к-сі, 28/5.", c3: "Не жинаймыз", c4: "Аты-жөні, жасы, қала, білімі, телефон, пошта, бағыт, өзіңіз туралы және мүгедектік туралы жауабыңыз. Мүгедектік туралы жауап бермеуге болады.", c5: "Не үшін", c6: "Өтінімді қарау, сізбен хабарласу және оқуға жазу үшін.", c7: "Қайда сақталады", c8: "Google Кестеде, оны тек өтінімдермен жұмыс істейтін қызметкерлер аша алады. Google серверлері Қазақстаннан тыс жерде болуы мүмкін.", c9: "Тағы кім көреді", c10: "Ешкім: басқа компанияларға бермейміз және еш жерде жарияламаймыз.", c11: "Қанша уақыт", c12: "Қор өтінімді қарап, сіз оқып жүрген кезде. Ертерек бас тартқыңыз келсе, бізге жазыңыз, деректерді 15 жұмыс күні ішінде жоямыз:",
     ok: "Жеке деректерімді өңдеуге келісемін",
     send: "Өтінімді жіберу",
     done1: "Қор оны қарап, сізбен телефон немесе пошта арқылы хабарласады.",
@@ -574,8 +644,11 @@ const TEXT = {
     sent: "№{id} өтінім жіберілді",
     fail: "Жіберу мүмкін болмады. Мәтін сақталды, қайталап көріңіз.",
     eEmpty: "Осы өрісті толтырыңыз",
-    eDir: "Бағытты таңдаңыз",
-    ePhone: "Нөмірде 11 сан болуы керек",
+    eDir: "Біреуін таңдаңыз",
+    eFio: "Аты-жөніңізді әріппен жазыңыз",
+    eAge: "Жасыңызды санмен жазыңыз, мысалы 25",
+    eCity: "Қаланы әріппен жазыңыз",
+    ePhone: "+7 немесе 8-ден басталатын 11 саннан тұратын нөмір керек",
     eMail: "Мекенжайды тексеріңіз, мысалы name@example.com",
     eOk: "Келісімсіз өтінім жіберілмейді"
   }
@@ -610,10 +683,12 @@ async function askCrm() {
 function problem(id) {
   const v = el(id).value.trim();
   if (id === 'consent') return el(id).checked ? '' : t('eOk');
-  if (id === 'about') return '';                 // это поле можно оставить пустым
-  if (!v) return id === 'direction' ? t('eDir') : t('eEmpty');
-  if (id === 'phone' && v.replace(/\D/g, '').length !== 11) return t('ePhone');
-  if (id === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return t('eMail');
+  if (!v) return el(id).tagName === 'SELECT' ? t('eDir') : t('eEmpty');
+  if (id === 'fio' && !/^(?=.*\p{L}{2})\p{L}[\p{L}.'’-]*(\s+\p{L}[\p{L}.'’-]*)+$/u.test(v)) return t('eFio');   // \p{L}: любая буква, и казахская тоже
+  if (id === 'age' && !(/^\d+$/.test(v) && v >= 10 && v <= 99)) return t('eAge');
+  if (id === 'city' && !/\p{L}{2}/u.test(v)) return t('eCity');
+  if (id === 'phone' && !/^(?!(\d)\1+$)[78]\d{10}$/.test(v.replace(/\D/g, ''))) return t('ePhone');
+  if (id === 'email' && !/^[^\s@]+@[^\s@]+\.\p{L}{2,}$/u.test(v)) return t('eMail');
   return '';
 }
 function show(id, text) {
