@@ -26,7 +26,7 @@
   --hand: "Caveat Variable", cursive;
 }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; } /* шапка закреплена: заголовок раздела не прячется под ней */
 body { margin: 0; font: 1.125rem/1.55 var(--text); color: var(--ink); background: #fff; }
 h1, h2, h3, p, ul { margin: 0; }
 h1, h2, h3 { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: 1.12; }
@@ -42,7 +42,7 @@ svg { display: block; }
 :focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: var(--mint); }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: #fff; padding: .75rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; position: fixed; z-index: 20; background: #fff; padding: .75rem 1rem; }
 /* Фиолетовые круги по краям */
 .ball { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: var(--main); pointer-events: none; }
 .edges { overflow: hidden; } /* обрезает круги, чтобы страница не ездила вбок */
@@ -58,14 +58,21 @@ svg { display: block; }
 .photo { filter: grayscale(1) contrast(1.05); opacity: .75; }
 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0f0e2bf2 15%, #0f0e2bbf 40%, #0f0e2b00 64%); }
 .hero .wrap { z-index: 1; }
-.hero > .wrap { padding-top: 1.5rem; }
-.bar { display: flex; align-items: center; gap: 1rem 2rem; background: var(--night); border-radius: 1.6rem; padding: .8rem .9rem .8rem 1rem; }
+.hero > .wrap { padding-top: 7rem; }
+.title .btn { display: none; }
+/* Шапка: всегда сверху, пока листаешь страницу */
+.top { position: fixed; z-index: 10; inset: .75rem 0 auto; width: min(1340px, 100% - 1.5rem); margin-inline: auto; color: #fff; }
+.bar { display: flex; align-items: center; gap: .75rem 1rem; background: var(--night); border-radius: 1.6rem; padding: .6rem .7rem .6rem .8rem; box-shadow: 0 .5rem 1.75rem #0f0e2b59; }
 .brand { display: flex; align-items: center; gap: .85rem; text-decoration: none; line-height: 1.2; }
 .brand b { display: block; font: 700 1.4rem/1.1 var(--head); text-transform: uppercase; letter-spacing: .02em; }
 .brand small { font-size: .9375rem; color: #cfcaf0; }
 .logo { position: relative; flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #fff; color: var(--main); display: grid; place-items: center; font: 700 1.3rem/1 var(--head); overflow: hidden; }
-.bar nav { display: flex; gap: .25rem; margin-inline: auto; }
-.bar nav a { padding: .6rem 1.1rem; border-radius: 99px; border: 2px solid transparent; text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; margin-inline: auto; font-size: 1rem; }
+.bar .btn { flex: none; padding: .85rem 1.3rem; font-size: 1rem; white-space: nowrap; }
+.bar .logo { width: 3rem; height: 3rem; }
+.bar small { display: none; }
+.bar .switch, .bar .crm { flex: none; }
+.bar nav a { padding: .55rem .7rem; border-radius: 99px; border: 2px solid transparent; text-decoration: none; white-space: nowrap; }
 .bar nav a:hover { border-color: var(--main); }
 .title { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(11rem, 18vw, 15rem); }
 .over { font: 300 clamp(1.25rem, 2.3vw, 1.8rem)/1.3 var(--head); text-transform: uppercase; }
@@ -90,6 +97,14 @@ select.lang:focus { outline: 0; border-color: var(--mint); }
 .switch button { position: relative; min-width: 2.25rem; min-height: 1.75rem; padding: 0 .45rem; border: 0; border-radius: 99px; background: none; color: #fff; font: 700 .8125rem/1 var(--text); cursor: pointer; }
 .switch [aria-pressed=true] { color: var(--ink); }
 @media (min-width: 701px) { .switch { display: grid; } select.lang { display: none; } }
+
+/* Узкий экран: пункты прячутся за кнопку с тремя полосками */
+.burger { display: none; flex: none; width: 2.9rem; height: 2.9rem; border: 2px solid #8d88ad; border-radius: 50%; background: none; color: #fff; cursor: pointer; place-items: center; }
+.burger i, .burger i::before, .burger i::after { content: ""; display: block; width: 1.15rem; height: 2px; background: currentColor; border-radius: 2px; transition: transform .2s; }
+.burger i { position: relative; }
+.burger i::before { position: absolute; top: -6px; } .burger i::after { position: absolute; top: 6px; }
+.open .burger i { background: none; }
+.open .burger i::before { transform: translateY(6px) rotate(45deg); } .open .burger i::after { transform: translateY(-6px) rotate(-45deg); }
 
 /* ---------- Две плашки внахлёст ---------- */
 .panels { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: -7.5rem; z-index: 2; }
@@ -139,6 +154,14 @@ section { position: relative; padding-block: clamp(4rem, 8vw, 6.5rem); }
 .nums { display: grid; gap: 1.1rem; }
 .nums p { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.25rem; align-items: center; background: var(--soft); border-radius: 1.6rem; padding: 1rem 1.6rem; }
 .nums b { font: 700 3.2rem/1.1 var(--head); color: var(--main); white-space: nowrap; }
+
+/* ---------- Сроки ---------- */
+.dates { background: var(--ink); color: #fff; }
+.dates ol { list-style: none; margin: 2.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.dates li { position: relative; padding: 2.25rem 1.75rem 0 0; }
+.dates li::before { content: ""; position: absolute; top: .55rem; left: 0; right: 0; height: 3px; background: #554a9f; }
+.dates li::after { content: ""; position: absolute; top: 0; left: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--mint); }
+.dates h3 { font-size: 1.4rem; margin-bottom: .4rem; }
 
 /* ---------- Что получите и частые вопросы ---------- */
 .more { background: var(--soft); }
@@ -203,10 +226,15 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
 .social a:hover { background: var(--main); }
 .social svg { width: 1.25rem; height: 1.25rem; }
 
-@media (max-width: 1150px) {
+@media (max-width: 1240px) {
   .bar { flex-wrap: wrap; }
-  .bar nav { order: 3; width: 100%; margin: 0; }
   .lang, .switch { margin-left: auto; }
+  .burger { display: grid; }
+  .bar nav { display: none; order: 9; width: 100%; margin: 0; padding-top: .4rem; font-size: 1.0625rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
+  .open nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .bar nav a { padding: .8rem 1rem; white-space: normal; }
+}
+@media (max-width: 1150px) {
   .shade { background: linear-gradient(90deg, #0f0e2be6 45%, #0f0e2b1a); }
 }
 @media (max-width: 980px) {
@@ -216,7 +244,16 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   .courses { padding-top: 4.5rem; }
   .cards { grid-template-columns: 1fr 1fr; }
   .grid4 { grid-template-columns: 1fr 1fr; }
-  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps, .dates ol { grid-template-columns: minmax(0, 1fr); }
+  .dates li { padding: 0 0 2rem 2.5rem; }
+  .dates li:last-child { padding-bottom: 0; }
+  .dates li::before { inset: .3rem auto -.3rem .53rem; width: 3px; height: auto; }
+  .dates li:last-child::before { display: none; }
+}
+@media (max-width: 780px) {
+  .bar .btn, .bar .crm { order: 10; width: 100%; text-align: center; }
+  .bar:not(.open) .btn, .bar:not(.open) .crm { display: none; } /* на узком экране они внутри меню */
+  .title .btn { display: inline-block; margin-top: 1.5rem; }
 }
 @media (max-width: 700px) {
   /* Телефон: сначала текст, рисунок под ним */
@@ -234,15 +271,14 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
 }
 @media (max-width: 560px) {
   .lang { padding: .55rem .6rem; }
-  .bar small { display: none; }
-  .bar { gap: .6rem .5rem; padding: .75rem; }
+  html { scroll-padding-top: 5.5rem; }
+  .top { inset-block-start: .5rem; width: calc(100% - 1rem); }
+  .bar { gap: .6rem .5rem; padding: .5rem .6rem; }
+  .hero > .wrap { padding-top: 5rem; }
+  .open nav { grid-template-columns: minmax(0, 1fr); }
   .brand { gap: .5rem; }
   .brand b { font-size: 1.2rem; }
   .bar .logo { width: 2.75rem; height: 2.75rem; font-size: 1.1rem; }
-  .bar .btn { order: 4; width: 100%; padding: .85rem 1rem; }
-  .crm { order: 5; width: 100%; text-align: center; }
-  .bar nav { justify-content: space-between; font-size: clamp(.9375rem, 4.5vw, 1.0625rem); }
-  .bar nav a { padding-inline: .15rem; }
   h1 .hand { margin-left: .2em; }
   form, fieldset, .grid4 { grid-template-columns: minmax(0, 1fr); }
   .nums p { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -250,6 +286,8 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   .data dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .data dd { margin-bottom: .7rem; }
 }
+@media (max-width: 370px) { .bar .brand b { font-size: 1rem; } }
+@media (max-width: 335px) { .bar .brand b { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .switch::before { transition: none; } }
 
 /* Логотип фонда, картинка зашита прямо в код. Строка длинная, не трогай */
@@ -258,6 +296,27 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
 </head>
 <body>
 <a class="skip" href="#apply" data-t="skip">Сразу к заявке</a>
+
+<div class="top on-dark">
+<div class="bar">
+  <a class="brand" href="#top">
+    <span class="logo"></span>
+    <span><b>ITeachMe</b><small data-t="center">Центр развития компетенций</small></span>
+  </a>
+  <nav id="menu" aria-label="Разделы">
+    <a href="#fond" data-t="nav1">О проекте</a>
+    <a href="#how" data-t="nav2">Как подать заявку</a>
+    <a href="#courses" data-t="nav3">Направления</a>
+    <a href="#dates" data-t="nav4">Сроки</a>
+    <a href="#faq" data-t="nav5">Вопросы</a>
+    <a href="#contacts" data-t="nav6">Контакты</a>
+  </nav>
+  <select class="lang" id="lang" aria-label="Язык / Тіл"><option value="ru">Русский</option><option value="kz">Қазақша</option></select>
+  <span class="switch" id="switch" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" lang="ru" title="Русский" aria-pressed="true">RU</button><button type="button" data-l="kz" lang="kk" title="Қазақша" aria-pressed="false">KZ</button></span>
+  <a class="btn" href="#apply" data-t="apply">Подать заявку</a>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Меню / Мәзір"><i></i></button>
+</div>
+</div>
 
 <header class="hero on-dark">
   <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -305,24 +364,11 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   <div class="ball b1"></div>
   <div class="ball b2"></div>
   <div class="wrap">
-    <div class="bar">
-      <a class="brand" href="#top">
-        <span class="logo"></span>
-        <span><b>ITeachMe</b><small data-t="center">Центр развития компетенций</small></span>
-      </a>
-      <nav>
-        <a href="#courses" data-t="nav1">Направления</a>
-        <a href="#terms" data-t="nav2">Условия</a>
-        <a href="#fond" data-t="nav3">О фонде</a>
-      </nav>
-      <select class="lang" id="lang" aria-label="Язык / Тіл"><option value="ru">Русский</option><option value="kz">Қазақша</option></select>
-      <span class="switch" id="switch" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" lang="ru" title="Русский" aria-pressed="true">RU</button><button type="button" data-l="kz" lang="kk" title="Қазақша" aria-pressed="false">KZ</button></span>
-      <a class="btn" href="#apply" data-t="apply">Подать заявку</a>
-    </div>
     <div class="title">
       <p class="over" data-t="over">Около 900 выпускников за семь сезонов</p>
       <h1><span class="big" data-t="big">Цифровые</span> <span class="hand" data-t="hand">Профессии</span></h1>
       <p class="lead" data-t="lead">Бесплатное онлайн-обучение для людей с&nbsp;инвалидностью, молодёжи и&nbsp;всех, кому нужна поддержка на&nbsp;старте.</p>
+      <a class="btn" href="#apply" data-t="apply">Подать заявку</a>
     </div>
   </div>
 </header>
@@ -409,7 +455,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
       <p><b data-t="on">Онлайн</b><span data-t="on1">Из любого региона, на русском и казахском, с сурдопереводом.</span></p>
       <p><b data-t="mon">3–4 месяца</b><span data-t="mon1">Вебинары, домашние задания и защита своего проекта.</span></p>
     </div>
-    <h2 data-t="how">Как попасть</h2>
+    <h2 id="how" data-t="how">Как попасть</h2>
     <ol class="steps">
       <li><i aria-hidden="true">1</i><h3 data-t="s1">Заявка</h3><p data-t="s1t">Заполните форму на этой странице, это займёт пару минут.</p></li>
       <li><i aria-hidden="true">2</i><h3 data-t="s2">Тест</h3><p data-t="s2t">Проверим, что вы уверенно работаете с компьютером, файлами и интернетом.</p></li>
@@ -430,6 +476,18 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
       <p><b>≈ 900</b><span data-t="n2">учеников закончили курсы</span></p>
       <p><b>90%</b><span data-t="n3">из них нашли работу</span></p>
     </div>
+  </div>
+</section>
+
+<section class="dates on-dark" id="dates" aria-labelledby="h-dates">
+  <div class="wrap">
+    <h2 id="h-dates" data-t="dates">Сроки</h2>
+    <ol>
+      <li><h3 data-t="k1">Приём заявок</h3><p data-t="k1t">Даты нового набора объявит фонд.</p></li>
+      <li><h3 data-t="k2">Тест и интервью</h3><p data-t="k2t">Пройдите тест на компьютерную грамотность. Потом фонд позовёт вас на интервью.</p></li>
+      <li><h3 data-t="k3">Обучение</h3><p data-t="k3t">3–4 месяца онлайн: вебинары, задания, портфолио.</p></li>
+      <li><h3 data-t="k4">Защита проекта</h3><p data-t="k4t">Покажете готовую работу и ответите на вопросы.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -518,7 +576,7 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
 </section>
 </main>
 
-<footer class="on-dark"><div class="wrap">
+<footer class="on-dark" id="contacts"><div class="wrap">
   <span class="brand"><span class="logo"></span><span><b>ITeachMe</b><small data-t="center">Центр развития компетенций</small></span></span>
   <address><span data-t="org">Общественный фонд «ITeachMe»</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D1%8B%D1%81%D0%BA%D1%83%D0%BB%D0%B1%D0%B5%D0%BA%D0%BE%D0%B2%D0%B0%2028%2F5" target="_blank" rel="noopener" data-t="addr">Алматы, ул. Рыскулбекова, 28/5</a></address>
   <dl class="contact">
@@ -565,9 +623,8 @@ const TEXT = {
     title: "ITeachMe: цифрлық мамандықтарға тегін оқыту",
     skip: "Бірден өтінімге",
     center: "Құзыреттерді дамыту орталығы",
-    nav1: "Бағыттар",
-    nav2: "Шарттар",
-    nav3: "Қор туралы",
+    nav1: "Жоба туралы", nav2: "Қалай өтінім беруге болады", nav3: "Бағыттар", nav4: "Мерзімі", nav5: "Сұрақтар", nav6: "Байланыс",
+    dates: "Мерзімі", k1: "Өтінім қабылдау", k1t: "Жаңа қабылдаудың күндерін қор хабарлайды.", k2: "Тест және сұхбат", k2t: "Компьютерлік сауаттылық тестінен өтіңіз. Содан кейін қор сізді сұхбатқа шақырады.", k3: "Оқу", k3t: "3–4 ай онлайн: вебинарлар, тапсырмалар, портфолио.", k4: "Жобаны қорғау", k4t: "Дайын жұмысыңызды көрсетіп, сұрақтарға жауап бересіз.",
     apply: "Өтінім беру",
     over: "Жеті маусымда 900-ге жуық түлек",
     big: "Цифрлық",
@@ -698,6 +755,13 @@ function show(id, text) {
 
 el('lang').onchange = e => setLang(e.target.value);         // список на телефоне
 langs.forEach(b => b.onclick = () => setLang(b.dataset.l));   // тумблер на компьютере
+
+// Меню на узком экране: открыть, закрыть. Закрывается само после выбора, по Esc и по нажатию мимо
+const bar = document.querySelector('.bar');
+const menu = on => { bar.classList.toggle('open', on); el('burger').setAttribute('aria-expanded', on); };
+el('burger').onclick = () => menu(!bar.classList.contains('open'));
+document.addEventListener('click', e => { if (!bar.contains(e.target) || e.target.closest('.bar a')) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); el('burger').focus(); } });
 
 // Начал исправлять поле: убираем ошибку
 FIELDS.forEach(id => el(id).addEventListener('input', () => show(id, '')));
