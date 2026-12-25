@@ -84,10 +84,10 @@ h1 .hand { display: block; width: max-content; font: 700 clamp(3.8rem, 9.6vw, 8.
 select.lang:focus { outline: 0; border-color: var(--mint); }
 
 /* Тумблер языка на компьютере. На телефоне вместо него список */
-.switch { position: relative; flex: none; display: none; grid-template-columns: 1fr 1fr; padding: .2rem; border: 2px solid #8d88ad; border-radius: 99px; background: var(--ink); }
-.switch::before { content: ""; position: absolute; inset: .2rem 50% .2rem .2rem; border-radius: 99px; background: #fff; transition: transform .2s; }
+.switch { position: relative; flex: none; display: none; grid-template-columns: 1fr 1fr; padding: .15rem; border: 1px solid #8d88ad; border-radius: 99px; background: var(--ink); }
+.switch::before { content: ""; position: absolute; inset: .15rem 50% .15rem .15rem; border-radius: 99px; background: #fff; transition: transform .2s; }
 :lang(kk) .switch::before { transform: translateX(100%); }
-.switch button { position: relative; min-width: 2.9rem; min-height: 2.5rem; padding: 0 .6rem; border: 0; border-radius: 99px; background: none; color: #fff; font: 700 1rem/1 var(--text); cursor: pointer; }
+.switch button { position: relative; min-width: 2.25rem; min-height: 1.75rem; padding: 0 .45rem; border: 0; border-radius: 99px; background: none; color: #fff; font: 700 .8125rem/1 var(--text); cursor: pointer; }
 .switch [aria-pressed=true] { color: var(--ink); }
 @media (min-width: 701px) { .switch { display: grid; } select.lang { display: none; } }
 
