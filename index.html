@@ -12,314 +12,247 @@
 /* ЦВЕТА ITEACHME. Те же самые стоят в CRM: меняешь тут, меняй и там */
 :root {
   color-scheme: only light;
-  --main: #7c3aed;
-  --dark: #5b21b6;
-  --ink: #0f0e2b;
-  --night: #1c1a45;
-  --mint: #00ccd4;
-  --soft: #f5f3ff;
-  --dim: #56536f;
-  --line: #ddd8f0;
-  --error: #b3201c;
-  --head: "Oswald Variable", "Arial Narrow", Impact, sans-serif-condensed, sans-serif;
+  --main: #7c3aed; --dark: #5b21b6; --ink: #0f0e2b; --night: #1c1a45; --mint: #00ccd4;
+  --soft: #f5f3ff; --lilac: #cfcaf0; --dim: #56536f; --line: #ddd8f0; --field: #8d88ad; --error: #b3201c;
+  --head: "Oswald Variable", "Arial Narrow", Impact, sans-serif;
   --text: "Golos Text Variable", system-ui, sans-serif;
   --hand: "Caveat Variable", cursive;
 }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; } /* шапка закреплена: заголовок раздела не прячется под ней */
-body { margin: 0; font: 1.125rem/1.55 var(--text); color: var(--ink); background: #fff; }
-h1, h2, h3, p, ul { margin: 0; }
-h1, h2, h3 { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: 1.12; }
-h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); text-wrap: balance; }
-h3 { font-size: 1.55rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; font: 1.125rem/1.55 var(--text); color: var(--ink); background: #fff; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: 1.08; }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3rem); text-wrap: balance; }
+h3 { font-size: 1.2rem; line-height: 1.3; }
 a { color: inherit; }
 svg { display: block; }
-.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; position: relative; }
-.btn { display: inline-block; font: 700 1.0625rem/1.2 var(--text); padding: 1rem 1.7rem; border: 0; border-radius: 99px; background: var(--main); color: #fff; text-decoration: none; text-align: center; cursor: pointer; }
+[hidden] { display: none !important; }
+.wrap { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+section { padding-block: clamp(3.25rem, 6.5vw, 5.5rem); }
+.btn { display: inline-block; padding: .95rem 1.6rem; border: 0; border-radius: .8rem; background: var(--main); color: #fff; font: 700 1.0625rem/1.2 var(--text); text-align: center; text-decoration: none; cursor: pointer; }
 .btn:hover { background: var(--dark); }
-.btn.black { background: var(--ink); }
-.btn.black:hover { background: #2a2760; }
+.crm { background: none; box-shadow: inset 0 0 0 1px var(--field); }
+.crm:hover { background: var(--night); }
 :focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: var(--mint); }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; position: fixed; z-index: 20; background: #fff; padding: .75rem 1rem; }
-/* Фиолетовые круги по краям */
-.ball { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: var(--main); pointer-events: none; }
-.edges { overflow: hidden; } /* обрезает круги, чтобы страница не ездила вбок */
-.b1 { --size: 15rem; left: -9.5rem; bottom: 4rem; }
-.b2 { --size: 17rem; right: -11rem; top: 9rem; }
-.b3 { --size: 13rem; left: max(-7rem, calc(50% - 47rem)); top: 11rem; }
-.b4 { --size: 24rem; right: max(-13rem, calc(50% - 53rem)); top: -16rem; }
-.b5 { --size: 26rem; left: -15rem; bottom: -12rem; background: var(--dark); }
+.skip:focus { position: fixed; left: 1rem; top: 1rem; z-index: 20; background: #fff; padding: .75rem 1rem; }
 
-/* ---------- Первый экран ---------- */
-.hero { position: relative; background: var(--ink); color: #fff; overflow: hidden; }
-.scene, .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.photo { filter: grayscale(1) contrast(1.05); opacity: .75; }
-.shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0f0e2bf2 15%, #0f0e2bbf 40%, #0f0e2b00 64%); }
-.hero .wrap { z-index: 1; }
-.hero > .wrap { padding-top: 7rem; }
-.title .btn { display: none; }
-/* Шапка: всегда сверху, пока листаешь страницу */
-.top { position: fixed; z-index: 10; inset: .75rem 0 auto; width: min(1340px, 100% - 1.5rem); margin-inline: auto; color: #fff; }
-.bar { display: flex; align-items: center; gap: .75rem 1rem; background: var(--night); border-radius: 1.6rem; padding: .6rem .7rem .6rem .8rem; box-shadow: 0 .5rem 1.75rem #0f0e2b59; }
-.brand { display: flex; align-items: center; gap: .85rem; text-decoration: none; line-height: 1.2; }
-.brand b { display: block; font: 700 1.4rem/1.1 var(--head); text-transform: uppercase; letter-spacing: .02em; }
-.brand small { font-size: .9375rem; color: #cfcaf0; }
-.logo { position: relative; flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #fff; color: var(--main); display: grid; place-items: center; font: 700 1.3rem/1 var(--head); overflow: hidden; }
-.bar nav { display: flex; margin-inline: auto; font-size: 1rem; }
-.bar .btn { flex: none; padding: .85rem 1.3rem; font-size: 1rem; white-space: nowrap; }
-.bar .logo { width: 3rem; height: 3rem; }
-.bar small { display: none; }
-.bar .switch, .bar .crm { flex: none; }
-.bar nav a { padding: .55rem .7rem; border-radius: 99px; border: 2px solid transparent; text-decoration: none; white-space: nowrap; }
-.bar nav a:hover { border-color: var(--main); }
-.title { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(11rem, 18vw, 15rem); }
-.over { font: 300 clamp(1.25rem, 2.3vw, 1.8rem)/1.3 var(--head); text-transform: uppercase; }
-h1 { margin-block: .5rem 1.6rem; }
-h1 .big { display: block; font-size: clamp(3.9rem, 10.2vw, 8.6rem); line-height: 1; }
-h1 .hand { display: block; width: max-content; font: 700 clamp(3.8rem, 9.6vw, 8.1rem)/.8 var(--hand); text-transform: none; color: var(--mint); margin: -.22em 0 0 .55em; transform: rotate(-4deg); }
-:lang(kk) h1 .hand { font-size: clamp(2.6rem, min(14vw, 1.6rem + 6vw), 6.2rem); margin-left: .4em; } /* казахское слово длиннее */
-.lead { font-size: 1.25rem; max-width: 29em; }
-
-/* Список языков в меню */
-.lang { font: 500 1rem/1.3 var(--text); border: 2px solid; width: auto; flex: none; margin: 0; padding: .7rem .8rem; border-radius: 99px; background: var(--ink); color: #fff; border-color: #8d88ad; }
-.lang option { background: #fff; color: var(--ink); }
-.crm { flex: none; padding: .7rem 1.1rem; border: 2px solid var(--mint); border-radius: 99px; font-weight: 700; line-height: 1.3; text-decoration: none; }
-.crm + .btn { flex: none; white-space: nowrap; }
-.crm:hover { background: var(--mint); color: var(--ink); }
-select.lang:focus { outline: 0; border-color: var(--mint); }
-
-/* Тумблер языка на компьютере. На телефоне вместо него список */
-.switch { position: relative; flex: none; display: none; grid-template-columns: 1fr 1fr; padding: .15rem; border: 1px solid #8d88ad; border-radius: 99px; background: var(--ink); }
+/* ---------- Шапка: всегда сверху ---------- */
+.top { position: sticky; top: 0; z-index: 10; background: var(--ink); color: #fff; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding-block: .55rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font: 700 1.35rem/1 var(--head); text-transform: uppercase; letter-spacing: .02em; text-decoration: none; }
+.logo { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff url(data:image/webp;base64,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) center / cover; }
+.top nav { display: flex; margin-inline: auto; font-size: 1rem; }
+.top nav a { padding: .6rem .8rem; border-radius: .6rem; text-decoration: none; }
+.top nav a:hover { background: var(--night); }
+.top .btn { padding: .8rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+/* язык: на компьютере тумблер, на телефоне список */
+.switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: .15rem; border: 1px solid var(--field); border-radius: 99px; }
 .switch::before { content: ""; position: absolute; inset: .15rem 50% .15rem .15rem; border-radius: 99px; background: #fff; transition: transform .2s; }
 :lang(kk) .switch::before { transform: translateX(100%); }
-.switch button { position: relative; min-width: 2.25rem; min-height: 1.75rem; padding: 0 .45rem; border: 0; border-radius: 99px; background: none; color: #fff; font: 700 .8125rem/1 var(--text); cursor: pointer; }
+.switch button { position: relative; min-width: 2.25rem; min-height: 1.75rem; padding: 0 .45rem; border: 0; background: none; color: #fff; font: 700 .8125rem/1 var(--text); cursor: pointer; }
 .switch [aria-pressed=true] { color: var(--ink); }
-@media (min-width: 701px) { .switch { display: grid; } select.lang { display: none; } }
+#lang { display: none; padding: .55rem .6rem; border: 1px solid var(--field); border-radius: .8rem; background: var(--ink); color: #fff; font: 500 1rem/1.3 var(--text); }
+#lang option { background: #fff; color: var(--ink); }
+.burger { display: none; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--field); border-radius: .8rem; background: none; color: #fff; cursor: pointer; }
+.burger i, .burger i::before, .burger i::after { content: ""; display: block; width: 1.15rem; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s; }
+.burger i { position: relative; } .burger i::before { position: absolute; top: -6px; } .burger i::after { position: absolute; top: 6px; }
+.open .burger i { background: none; } .open .burger i::before { transform: translateY(6px) rotate(45deg); } .open .burger i::after { transform: translateY(-6px) rotate(-45deg); }
 
-/* Узкий экран: пункты прячутся за кнопку с тремя полосками */
-.burger { display: none; flex: none; width: 2.9rem; height: 2.9rem; border: 2px solid #8d88ad; border-radius: 50%; background: none; color: #fff; cursor: pointer; place-items: center; }
-.burger i, .burger i::before, .burger i::after { content: ""; display: block; width: 1.15rem; height: 2px; background: currentColor; border-radius: 2px; transition: transform .2s; }
-.burger i { position: relative; }
-.burger i::before { position: absolute; top: -6px; } .burger i::after { position: absolute; top: 6px; }
-.open .burger i { background: none; }
-.open .burger i::before { transform: translateY(6px) rotate(45deg); } .open .burger i::after { transform: translateY(-6px) rotate(-45deg); }
+/* ---------- Первый экран: заголовок и первый вопрос анкеты ---------- */
+.hero { position: relative; padding: 0; background: var(--ink); color: #fff; }
+.pic { position: absolute; inset: 0 0 0 auto; width: 46vw; overflow: hidden; }
+.scene { width: 100%; height: 100%; }
+.hero .text { container-type: inline-size; width: calc(54vw - max(1.25rem, (100vw - 1240px) / 2) - 2.5rem); padding-block: 1.6rem 2.2rem; }
+/* cqw: доля ширины колонки. Заголовок всегда занимает её целиком, в одну строку */
+h1 .big { display: block; font-size: 2.6rem; font-size: calc(100cqw / 10.25); line-height: 1; }
+h1 .hand { display: block; width: max-content; max-width: 100%; margin: .04em 0 0 .35em; font: 700 calc(100cqw / 9.6) / .95 var(--hand); text-transform: none; color: var(--mint); transform: rotate(-3deg); transform-origin: 0 50%; }
+:lang(kk) h1 .big { font-size: calc(100cqw / 11.65); }
+.lead { margin-top: .8rem; max-width: 34em; }
+.pick { margin: 1.1rem 0 0; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.pick legend { padding: 0; margin-bottom: .6rem; font-size: 1.35rem; font-weight: 700; }
+.pick label { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; min-height: 3.6rem; padding: .4rem .9rem; border: 2px solid #554a9f; border-radius: .9rem; background: var(--night); line-height: 1.25; cursor: pointer; }
+.pick label:hover { border-color: var(--mint); }
+.pick input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--main); }
+.pick b { display: block; font-size: 1.0625rem; }
+.pick small { font-size: .9375rem; color: var(--lilac); }
+.pick .on { background: #fff; border-color: #fff; color: var(--ink); }
+.pick .on small { color: var(--dim); }
+.pick label:focus-within { outline: 3px solid var(--mint); outline-offset: 2px; }
+.pick input:focus-visible { outline: 0; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 1.05rem; }
+.go .btn { padding-inline: 2.1rem; font-size: 1.125rem; }
 
-/* ---------- Две плашки внахлёст ---------- */
-.panels { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: -7.5rem; z-index: 2; }
-.panel { border-radius: 2rem; padding: clamp(1.75rem, 4vw, 3rem); color: #fff; display: grid; gap: 1.1rem; align-content: start; }
-.panel h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
-.panel.night { background: var(--night); padding-right: clamp(1.75rem, 6vw, 5rem); }
-.panel.night em { font-style: normal; color: var(--mint); display: block; }
-.panel.bright { background: var(--main); margin: 2.75rem 0 -2.75rem -2rem; text-align: center; justify-items: center; align-content: center; }
-.call { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; justify-content: center; margin-top: .4rem; }
-.phones { display: flex; align-items: center; gap: .8rem; text-align: left; font-weight: 700; line-height: 1.35; }
-.phones svg { flex: none; width: 3rem; height: 3rem; }
-.phones a { display: block; text-decoration: none; white-space: nowrap; }
+/* ---------- Две колонки и строки «вопрос: ответ» ---------- */
+.two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem 5rem; align-items: start; }
+.two p + p { margin-top: 1rem; }
+.two h2 { margin-bottom: 1.4rem; }
+.two h3 { margin-bottom: .9rem; }
+.rows > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: .15rem 1.25rem; padding-block: .8rem; border-top: 1px solid var(--line); }
+.rows > div:last-child { border-bottom: 1px solid var(--line); }
+.rows dt { font-weight: 700; }
 
 /* ---------- Направления ---------- */
-section { position: relative; padding-block: clamp(4rem, 8vw, 6.5rem); }
-.courses { padding-top: clamp(6.5rem, 11vw, 9rem); }
-.courses .wrap, .terms .wrap { z-index: 1; }
-.courses h2 { text-align: center; margin-bottom: 2.75rem; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
-.card { position: relative; background: var(--soft); border-radius: 2rem; padding: 1.75rem 1.5rem 1.5rem; display: grid; grid-template-rows: auto auto 1fr auto; gap: .8rem; margin-bottom: 2rem; }
-.icons { display: flex; justify-content: space-between; color: var(--main); }
-.icons svg { width: 3.25rem; height: 3.25rem; }
-.icons svg + svg { width: 5.5rem; height: 5.5rem; margin: -.75rem -.5rem -1.75rem 0; opacity: .16; }
-.card p { color: var(--dim); }
-.art { border-radius: 1.4rem; overflow: hidden; margin-top: .5rem; }
-.art svg { width: 100%; height: auto; }
-.card a { text-decoration: none; }
-.card a::after { content: ""; position: absolute; inset: 0 0 -1.75rem; border-radius: 2rem; } /* растягивает ссылку на всю карточку */
-.card a:focus-visible { outline: 0; }
-.card a:focus-visible::after { outline: 3px solid var(--dark); outline-offset: 3px; }
-.go { position: absolute; left: 50%; bottom: -1.75rem; width: 3.75rem; height: 3.75rem; margin-left: -1.875rem; border-radius: 50%; background: var(--main); color: #fff; display: grid; place-items: center; border: 4px solid #fff; pointer-events: none; }
-.go svg { width: 1.5rem; height: 1.5rem; }
-.card:hover .go { background: var(--dark); }
+.soft { background: var(--soft); }
+.dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.75rem 3.5rem; margin-top: 2.4rem; }
+.dirs li { display: grid; grid-template-columns: 12rem 1fr; gap: .3rem 1.5rem; align-content: start; align-items: start; }
+.art { grid-row: span 3; width: 100%; height: auto; border-radius: .9rem; overflow: hidden; }
+.dirs small { display: block; font-size: 1rem; font-weight: 400; color: var(--dim); }
+.dirs a { justify-self: start; margin-top: .35rem; padding-block: .35rem; font-weight: 700; color: var(--dark); text-underline-offset: .25em; }
+.dirs a:hover { text-decoration-thickness: 2px; }
 
-/* ---------- Условия и этапы ---------- */
-.terms { background: var(--ink); color: #fff; }
-.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-block: 2.5rem 4.5rem; }
-.grid4 b { display: block; font: 700 1.6rem/1.2 var(--head); text-transform: uppercase; color: var(--mint); margin-bottom: .4rem; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; list-style: none; padding: 0; }
-.steps li { background: var(--night); border-radius: 2rem; padding: 1.75rem; }
-.steps i { font: 700 4.5rem/1 var(--head); color: #a78bfa; display: block; }
-.steps h3 { margin-block: .6rem .4rem; }
-
-/* ---------- О фонде ---------- */
-.about { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem 4.5rem; align-items: center; }
-.about h2 { margin-bottom: 1.25rem; }
-.nums { display: grid; gap: 1.1rem; }
-.nums p { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.25rem; align-items: center; background: var(--soft); border-radius: 1.6rem; padding: 1rem 1.6rem; }
-.nums b { font: 700 3.2rem/1.1 var(--head); color: var(--main); white-space: nowrap; }
-
-/* ---------- Сроки ---------- */
-.dates { background: var(--ink); color: #fff; }
-.dates ol { list-style: none; margin: 2.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
-.dates li { position: relative; padding: 2.25rem 1.75rem 0 0; }
-.dates li::before { content: ""; position: absolute; top: .55rem; left: 0; right: 0; height: 3px; background: #554a9f; }
-.dates li::after { content: ""; position: absolute; top: 0; left: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--mint); }
-.dates h3 { font-size: 1.4rem; margin-bottom: .4rem; }
-
-/* ---------- Что получите и частые вопросы ---------- */
-.more { background: var(--soft); }
-.more .wrap { display: grid; grid-template-columns: 1fr 1.35fr; gap: 3rem 4.5rem; align-items: start; }
-.more h2 { margin-bottom: 1.5rem; }
-.gets { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.gets li { position: relative; padding-left: 2.5rem; font-weight: 500; }
-.gets li::before { content: ""; position: absolute; left: .45rem; top: .15rem; width: .55rem; height: 1.05rem; border: solid var(--main); border-width: 0 3px 3px 0; transform: rotate(45deg); }
-.q { background: #fff; border-radius: 1.25rem; padding: 0 1.4rem; }
-.q + .q { margin-top: .75rem; }
-.q summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; padding-block: .9rem; font-weight: 700; line-height: 1.35; cursor: pointer; list-style: none; }
-.q summary::-webkit-details-marker { display: none; }
-.q summary::after { content: ""; flex: none; width: .6rem; height: .6rem; border: solid var(--main); border-width: 0 3px 3px 0; transform: translateY(-.15rem) rotate(45deg); }
-.q[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
-.q p { padding-bottom: 1.2rem; color: var(--dim); }
-.q a { color: var(--dark); }
-
-/* ---------- Форма ---------- */
-.apply { background: var(--main); color: #fff; overflow: hidden; }
-.apply .wrap { display: grid; grid-template-columns: 1fr 1.55fr; gap: 2rem 4rem; align-items: start; }
-.apply .say { display: grid; gap: 1.1rem; }
-form, #done, #shut { background: #fff; color: var(--ink); border-radius: 2rem; padding: clamp(1.4rem, 4vw, 2.5rem); }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+/* ---------- Как подать заявку: слева шаги и сроки, справа анкета ---------- */
+.apply { background: var(--main); color: #fff; }
+.apply > .wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2.5rem 4.5rem; align-items: start; }
+/* левая колонка едет вместе с анкетой: шаги и сроки видно, пока её заполняют */
+.apply .aside { position: sticky; top: 6rem; }
+.steps { display: grid; gap: 1.35rem; margin: 1.9rem 0 2.6rem; }
+.steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0 1rem; }
+.steps i { grid-row: span 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 2px solid #fff; border-radius: 50%; font: 700 1.25rem/1 var(--head); }
+.steps .now i { border-color: var(--mint); background: var(--mint); color: var(--ink); }
+.steps h3 { padding-top: .35rem; }
+.apply .rows { margin-top: .8rem; }
+.apply .rows > div { border-color: #ffffff59; grid-template-columns: 6.5rem 1fr; padding-block: .65rem; }
+.help { margin-top: 1.8rem; }
+.help a { white-space: nowrap; font-weight: 700; }
+form, #done, #shut { padding: clamp(1.25rem, 3.5vw, 2.4rem); border-radius: 1.25rem; background: #fff; color: var(--ink); }
+form, form fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; align-items: start; }
+form fieldset { grid-column: 1 / -1; margin: 0; padding: 1.4rem 0 0; border: 0; border-top: 1px solid var(--line); }
+form legend { float: left; grid-column: 1 / -1; padding: 0; font-size: 1.2rem; font-weight: 700; }
 .full { grid-column: 1 / -1; }
-#done h3, #shut h3 { margin-bottom: .6rem; }
-fieldset { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
-fieldset + fieldset { padding-top: 1.4rem; border-top: 2px solid var(--soft); }
-legend { float: left; grid-column: 1 / -1; padding: 0; font: 700 1.35rem/1.2 var(--head); text-transform: uppercase; }
-.hint { display: block; margin-top: .3rem; font-size: 1rem; font-weight: 400; color: var(--dim); }
 form label { display: block; font-weight: 500; }
-.apply input, .apply select, textarea { display: block; width: 100%; margin-top: .35rem; padding: .85rem 1rem; font: 400 1.0625rem/1.4 var(--text); color: var(--ink); background: #fff; border: 2px solid #8d88ad; border-radius: 1rem; }
-form [aria-invalid="true"] { border-color: var(--error); }
-/* Выбранное поле: серая рамка сама становится фиолетовой, вторая поверх не ложится */
-form input:not([type="checkbox"]):focus, form select:focus, form textarea:focus { outline: 0; border-color: var(--main); }
-.err { display: block; color: var(--error); font-weight: 500; font-size: 1rem; }
+form input, form select, textarea { display: block; width: 100%; min-height: 3.25rem; margin-top: .35rem; padding: .8rem 1rem; border: 2px solid var(--field); border-radius: .8rem; background: #fff; color: var(--ink); font: 400 1.0625rem/1.4 var(--text); }
+textarea { resize: vertical; }
+form input:not([type=checkbox]):focus, form select:focus, textarea:focus { outline: 0; border-color: var(--main); box-shadow: 0 0 0 1px var(--main); }
+form [aria-invalid=true] { border-color: var(--error); }
+.hint { display: block; margin-top: .3rem; font-size: 1rem; font-weight: 400; color: var(--dim); }
+.err { display: block; font-size: 1rem; font-weight: 500; color: var(--error); }
 .check { display: flex; gap: .75rem; align-items: flex-start; }
-.check input[type="checkbox"] { width: 1.6rem; height: 1.6rem; flex: none; margin: 0; accent-color: var(--main); }
-.data { margin: .6rem 0 0 2.35rem; }
-.data summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--dark); font-weight: 500; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: .2em; }
-.data summary::-webkit-details-marker { display: none; }
-.data summary::after { content: ""; width: .5rem; height: .5rem; border: solid; border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
-.data[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
-.data dl { display: grid; grid-template-columns: 9rem 1fr; gap: .6rem 1rem; margin: .4rem 0 0; padding: 1.1rem 1.25rem; background: var(--soft); border-radius: 1.25rem; font-size: 1rem; line-height: 1.45; }
-.data dt { font-weight: 700; } .data dd { margin: 0; overflow-wrap: anywhere; }
+.check input[type=checkbox] { flex: none; width: 1.6rem; height: 1.6rem; min-height: 0; margin: 0; accent-color: var(--main); }
+.data { margin: .4rem 0 0 2.35rem; }
+.data summary { display: inline-block; padding-block: .5rem; color: var(--dark); font-weight: 500; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.data dl { display: grid; grid-template-columns: 9rem 1fr; gap: .6rem 1rem; margin-top: .4rem; padding: 1.1rem 1.25rem; border-radius: .9rem; background: var(--soft); font-size: 1rem; line-height: 1.45; }
+.data dt { font-weight: 700; } .data dd { overflow-wrap: anywhere; }
 button:disabled { opacity: .6; cursor: wait; }
-[hidden] { display: none !important; }
+#done h3, #shut h3 { margin-bottom: .5rem; font: 700 1.9rem/1.15 var(--head); text-transform: uppercase; }
 
-footer { background: var(--ink); color: #fff; padding-block: 2.75rem; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 2rem; }
-footer p { font-size: 1rem; }
-.contact { margin: 0; line-height: 1.5; }
-.contact dt { opacity: .9; }
-.contact dd { margin: 0 0 .6rem; }
-.contact dd a { display: block; width: max-content; padding-block: .2rem; font-weight: 500; }
-footer .contact { font-size: 1rem; }
-footer address { font-style: normal; font-size: 1rem; }
-footer address a { display: inline-block; padding-block: .4rem; }
-footer .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-footer .links a { padding-block: .5rem; }
-footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
-.social a { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--night); display: grid; place-items: center; }
+/* ---------- Вопросы ---------- */
+.qa { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+.qa h3 { margin-bottom: .4rem; }
+.qa a { color: var(--dark); }
+
+/* ---------- Контакты ---------- */
+footer { padding-block: clamp(2.75rem, 5vw, 4rem); background: var(--ink); color: #fff; }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.75rem 3rem; align-items: start; }
+footer h2 { grid-column: 1 / -1; }
+footer a:not(.social a) { display: inline-block; padding-block: .3rem; }
+footer address { font-style: normal; }
+.social { display: flex; flex-wrap: wrap; gap: .6rem; }
+.social a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: .8rem; background: var(--night); }
 .social a:hover { background: var(--main); }
 .social svg { width: 1.25rem; height: 1.25rem; }
 
-@media (max-width: 1240px) {
-  .bar { flex-wrap: wrap; }
-  .lang, .switch { margin-left: auto; }
-  .burger { display: grid; }
-  .bar nav { display: none; order: 9; width: 100%; margin: 0; padding-top: .4rem; font-size: 1.0625rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
+/* На телефоне кнопка записи всегда под большим пальцем */
+.cta { display: none; }
+
+@media (min-width: 1181px) {
+  :lang(kk) .top nav a { padding-inline: .6rem; }   /* казахские слова длиннее, а строка одна */
+  .top .own { column-gap: .6rem; }
+  .top .own nav a { padding-inline: .45rem; }
+  :lang(kk) .top .own nav a { font-size: .9375rem; }
+}
+@media (max-width: 1180px) {
+  .top nav { display: none; order: 9; width: 100%; margin: 0; padding-bottom: .4rem; font-size: 1.0625rem; }
   .open nav { display: grid; grid-template-columns: 1fr 1fr; }
-  .bar nav a { padding: .8rem 1rem; white-space: normal; }
+  .top nav a { padding: .8rem .6rem; }
+  .switch, #lang { margin-left: auto; }
+  .burger { display: grid; }
 }
-@media (max-width: 1150px) {
-  .shade { background: linear-gradient(90deg, #0f0e2be6 45%, #0f0e2b1a); }
-}
-@media (max-width: 980px) {
-  .panels, .about, .more .wrap, .apply .wrap { grid-template-columns: minmax(0, 1fr); }
-  .panel.night { padding-bottom: 3.75rem; }
-  .panel.bright { margin: -2rem 0 0; }
-  .courses { padding-top: 4.5rem; }
-  .cards { grid-template-columns: 1fr 1fr; }
-  .grid4 { grid-template-columns: 1fr 1fr; }
-  .steps, .dates ol { grid-template-columns: minmax(0, 1fr); }
-  .dates li { padding: 0 0 2rem 2.5rem; }
-  .dates li:last-child { padding-bottom: 0; }
-  .dates li::before { inset: .3rem auto -.3rem .53rem; width: 3px; height: auto; }
-  .dates li:last-child::before { display: none; }
+@media (max-width: 1000px) {
+  .hero .text { width: auto; }
+  .pic { position: static; width: 100%; height: 36vw; }
+  .scene { height: auto; aspect-ratio: 900 / 650; margin-top: -2vw; }
+  .two, .apply > .wrap, .dirs { grid-template-columns: minmax(0, 1fr); }
+  .apply .aside { position: static; }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 780px) {
-  .bar .btn, .bar .crm { order: 10; width: 100%; text-align: center; }
-  .bar:not(.open) .btn, .bar:not(.open) .crm { display: none; } /* на узком экране они внутри меню */
-  .title .btn { display: inline-block; margin-top: 1.5rem; }
+  .switch, .top .btn:not(.crm) { display: none; }
+  .top .crm { padding-inline: .8rem; }
+  #lang { display: block; }
+  .cta { display: block; position: fixed; inset: auto 0 0; z-index: 9; padding: .6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); visibility: hidden; transform: translateY(100%); transition: transform .2s, visibility .2s; }
+  .cta.on { visibility: visible; transform: none; }
+  .cta .btn { display: block; }
+  footer { padding-bottom: 6rem; }
 }
-@media (max-width: 700px) {
-  /* Телефон: сначала текст, рисунок под ним */
-  .scene, .photo { inset: auto 0 0; height: 27rem; }
-  .shade { background: linear-gradient(0deg, #0f0e2b00 16rem, #0f0e2b 22rem); }
-  .title { padding-block: 2.25rem 20rem; }
-  .panels { margin-top: -3rem; }
-  h1 .big { font-size: min((100vw - 2.5rem) / 5.1, 7rem); } /* слово занимает всю ширину экрана */
-  h1 .hand { font-size: min((100vw - 2.5rem) / 5.4, 6.6rem); }
-  .cards { grid-template-columns: minmax(0, 30rem); justify-content: center; }
-  .b1 { display: none; }
-  .b2 { --size: 9rem; right: -6rem; top: 13rem; }
-  .b3 { --size: 9rem; left: -5rem; top: 9rem; }
-  .b4 { --size: 15rem; right: -10.5rem; top: -11rem; }
+@media (max-width: 600px) {
+  body { font-size: 1.0625rem; }
+  .pic { height: 44vw; }
+  .hero .text { padding-block: 1.5rem 2.25rem; }
+  .lead { margin-top: .7rem; }
+  .pick { margin-top: 1.1rem; }
+  html { scroll-padding-top: 4.5rem; }
+  .open nav, form, form fieldset, .qa, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  /* на телефоне в две строки: самое длинное слово на всю ширину */
+  h1 .big { font-size: calc(100cqw / 5.5); }
+  :lang(kk) h1 .big { font-size: calc(100cqw / 6.65); }
+  h1 .hand { font-size: calc(100cqw / 8.3); margin: -.05em 0 0; }
+  .pick label { grid-template-columns: 1fr; align-content: center; min-height: 5.4rem; padding: .6rem .75rem; }
+  .pick input { position: absolute; opacity: 0; }
+  .pick b { font-size: 1rem; }
+  .go .btn { width: 100%; }
+  .dirs { gap: 2rem; }
+  .dirs li { grid-template-columns: 5.5rem 1fr; gap: .5rem 1rem; align-items: center; }
+  .art { grid-row: auto; height: 4.6rem; }
+  .dirs p, .dirs a { grid-column: 1 / -1; }
+  .rows > div { grid-template-columns: 1fr; }
+  .apply .rows > div { grid-template-columns: 6rem 1fr; }
+  .data { margin-left: 0; } .data dl { grid-template-columns: 1fr; gap: 0; } .data dd { margin-bottom: .6rem; }
 }
-@media (max-width: 560px) {
-  .lang { padding: .55rem .6rem; }
-  html { scroll-padding-top: 5.5rem; }
-  .top { inset-block-start: .5rem; width: calc(100% - 1rem); }
-  .bar { gap: .6rem .5rem; padding: .5rem .6rem; }
-  .hero > .wrap { padding-top: 5rem; }
-  .open nav { grid-template-columns: minmax(0, 1fr); }
-  .brand { gap: .5rem; }
-  .brand b { font-size: 1.2rem; }
-  .bar .logo { width: 2.75rem; height: 2.75rem; font-size: 1.1rem; }
-  h1 .hand { margin-left: .2em; }
-  form, fieldset, .grid4 { grid-template-columns: minmax(0, 1fr); }
-  .nums p { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .data { margin-left: 0; }
-  .data dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .data dd { margin-bottom: .7rem; }
-}
-@media (max-width: 370px) { .bar .brand b { font-size: 1rem; } }
-@media (max-width: 350px) { .bar .brand b { display: none; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .switch::before { transition: none; } }
+@media (max-width: 480px) { .own .brand span:last-child { display: none; } }
+@media (max-width: 389px) { .top .wrap { column-gap: .5rem; } .brand { gap: .45rem; font-size: 1.2rem; } #lang { padding-inline: .4rem; } .top .crm { padding-inline: .55rem; } }
+@media (max-width: 350px) { .brand span:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-/* Логотип фонда, картинка зашита прямо в код. Строка длинная, не трогай */
-.logo{background:#fff url(data:image/webp;base64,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) center/88% no-repeat}
 </style>
 </head>
 <body>
-<a class="skip" href="#apply" data-t="skip">Сразу к заявке</a>
+<a class="skip" href="#apply" data-t="skip">Сразу к анкете</a>
 
-<div class="top on-dark">
-<div class="bar">
-  <a class="brand" href="#top">
-    <span class="logo"></span>
-    <span><b>ITeachMe</b><small data-t="center">Центр развития компетенций</small></span>
-  </a>
+<!-- Картинки направлений: одна и та же и на мониторе, и в списке -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="a0" viewBox="0 0 360 210"><rect width="360" height="210" fill="#f5f3ff"/><rect x="20" y="18" width="150" height="12" rx="6" fill="#0f0e2b"/><g fill="#fff" stroke="#c4bcec" stroke-width="2"><rect x="20" y="44" width="154" height="30" rx="7"/><rect x="186" y="44" width="154" height="30" rx="7"/><rect x="20" y="84" width="154" height="30" rx="7"/><rect x="186" y="84" width="154" height="30" rx="7"/><rect x="20" y="124" width="154" height="30" rx="7"/><rect x="186" y="124" width="154" height="30" rx="7"/></g><g fill="none" stroke="#7c3aed" stroke-width="3"><circle cx="37" cy="59" r="6"/><circle cx="203" cy="59" r="6"/><circle cx="37" cy="99" r="6"/><circle cx="203" cy="99" r="6"/><circle cx="37" cy="139" r="6"/><circle cx="203" cy="139" r="6"/></g><path d="M54 59h78M220 59h92M54 99h96M220 99h64M54 139h60M220 139h84" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><path d="M298 62l0 40 11-10 8 17 10-5-8-17 15-1z" fill="#0f0e2b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="a1" viewBox="0 0 360 210"><rect width="360" height="210" fill="#17143c"/><rect x="44" y="26" width="98" height="184" rx="14" fill="#f5f3ff"/><rect x="56" y="42" width="74" height="54" rx="8" fill="#7c3aed"/><path d="M56 112h58M56 128h74M56 144h44" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><rect x="56" y="162" width="74" height="22" rx="11" fill="#0f0e2b"/><rect x="178" y="44" width="140" height="106" rx="10" fill="#f5f3ff"/><circle cx="206" cy="74" r="14" fill="#a78bfa"/><path d="M232 68h66M232 84h42" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><rect x="192" y="108" width="112" height="28" rx="14" fill="#7c3aed"/><rect x="184" y="100" width="128" height="44" fill="none" stroke="#00ccd4" stroke-width="3"/><g fill="#fff" stroke="#00ccd4" stroke-width="3"><path d="M179 95h10v10h-10zM307 95h10v10h-10zM179 139h10v10h-10zM307 139h10v10h-10z"/></g><path d="M300 150l0 40 11-10 8 17 10-5-8-17 15-1z" fill="#fff" stroke="#17143c" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="a2" viewBox="0 0 360 210"><rect width="360" height="210" fill="#17143c"/><g fill="#231e55"><rect x="24" y="24" width="96" height="186" rx="10"/><rect x="132" y="24" width="96" height="186" rx="10"/><rect x="240" y="24" width="96" height="186" rx="10"/></g><g fill="#a79ce6"><rect x="34" y="36" width="76" height="42" rx="8"/><rect x="34" y="88" width="76" height="42" rx="8"/><rect x="34" y="140" width="76" height="42" rx="8"/><rect x="142" y="36" width="76" height="42" rx="8"/></g><rect x="250" y="36" width="76" height="42" rx="8" fill="#00ccd4"/><path d="M276 57l9 9 17-18" fill="none" stroke="#0f0e2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="88" width="76" height="42" rx="8" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="7 6"/><g transform="rotate(-7 220 130)"><rect x="168" y="100" width="104" height="58" rx="10" fill="#7c3aed"/><circle cx="190" cy="122" r="9" fill="#fff"/><path d="M208 120h48M184 142h66" stroke="#ddd6fe" stroke-width="7" stroke-linecap="round"/></g><path d="M250 146l0 40 11-10 8 17 10-5-8-17 15-1z" fill="#fff" stroke="#17143c" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="a3" viewBox="0 0 360 210"><rect width="360" height="210" fill="#17143c"/><g fill="none" stroke="#a79ce6" stroke-width="4"><path d="M124 66h26q14 0 14 14v24q0 14 14 14h18M124 150h26q14 0 14-14v-20"/><path d="M282 118h14"/></g><rect x="32" y="42" width="92" height="48" rx="12" fill="#f5f3ff"/><circle cx="54" cy="66" r="9" fill="#7c3aed"/><path d="M72 60h36M72 73h22" stroke="#a79ce6" stroke-width="6" stroke-linecap="round"/><rect x="32" y="126" width="92" height="48" rx="12" fill="#a79ce6"/><path d="M48 144h58M48 157h36" stroke="#17143c" stroke-width="6" stroke-linecap="round"/><rect x="194" y="86" width="90" height="64" rx="14" fill="#7c3aed"/><path d="M226 104l-13 14 13 14M252 104l13 14-13 14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="316" cy="118" r="20" fill="#00ccd4"/><path d="M307 118l7 7 12-13" fill="none" stroke="#0f0e2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a4" viewBox="0 0 360 210"><rect width="360" height="210" fill="#17143c"/><g transform="rotate(-5 110 110)"><rect x="50" y="28" width="118" height="160" rx="8" fill="#f5f3ff"/><circle cx="128" cy="76" r="32" fill="#7c3aed"/><path d="M62 132l34-52 34 52z" fill="#00ccd4"/><path d="M64 152h88M64 168h54" stroke="#0f0e2b" stroke-width="8" stroke-linecap="round"/></g><g><rect x="214" y="36" width="50" height="50" rx="10" fill="#7c3aed"/><rect x="274" y="36" width="50" height="50" rx="10" fill="#00ccd4"/><rect x="214" y="96" width="50" height="50" rx="10" fill="#a79ce6"/><rect x="274" y="96" width="50" height="50" rx="10" fill="#f5f3ff"/></g><path d="M216 172h106" stroke="#4a3f96" stroke-width="8" stroke-linecap="round"/><circle cx="286" cy="172" r="12" fill="#fff"/></symbol>
+  <symbol id="a5" viewBox="0 0 360 210"><rect width="360" height="210" fill="#17143c"/><rect x="112" y="18" width="116" height="220" rx="18" fill="#f5f3ff"/><circle cx="136" cy="44" r="10" fill="#7c3aed"/><path d="M154 44h48" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><rect x="124" y="64" width="92" height="76" rx="8" fill="#a79ce6"/><path d="M124 132l28-34 20 22 14-14 30 34h-84z" fill="#7c3aed"/><path d="M126 158h64M126 174h40" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><path d="M246 48h72a12 12 0 0112 12v28a12 12 0 01-12 12h-44l-16 14v-14h-12a12 12 0 01-12-12V60a12 12 0 0112-12z" fill="#7c3aed"/><path d="M282 90l-15-15a8.500 8.500 0 0115-9 8.500 8.500 0 0115 9z" fill="#fff"/><path d="M26 92h60a12 12 0 0112 12v24a12 12 0 01-12 12H60l-14 13v-13H26a12 12 0 01-12-12v-24a12 12 0 0112-12z" fill="#00ccd4"/><path d="M32 110h48M32 123h30" stroke="#0f0e2b" stroke-width="6" stroke-linecap="round"/></symbol>
+  <symbol id="a6" viewBox="0 0 360 210"><rect width="360" height="210" fill="#17143c"/><rect x="48" y="24" width="264" height="124" rx="18" fill="#0f0e2b" stroke="#a79ce6" stroke-width="5"/><rect x="66" y="36" width="228" height="100" rx="8" fill="#554a9f"/><circle cx="244" cy="66" r="15" fill="#f5f3ff"/><path d="M66 136l56-62 36 38 30-28 58 52z" fill="#a79ce6"/><path d="M130 36v100M212 36v100M66 69h228M66 103h228" stroke="#fff" stroke-width="2" opacity=".35"/><circle cx="84" cy="52" r="6" fill="#ff5a5a"/><circle cx="180" cy="86" r="20" fill="#7c3aed"/><path d="M174 76v20l15-10z" fill="#fff"/><g><rect x="48" y="164" width="84" height="28" rx="6" fill="#7c3aed"/><rect x="138" y="164" width="106" height="28" rx="6" fill="#a79ce6"/><rect x="250" y="164" width="62" height="28" rx="6" fill="#00ccd4"/></g><path d="M184 154v40" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top on-dark"><div class="wrap" id="bar">
+  <a class="brand" href="#top"><span class="logo"></span><span>ITeachMe</span></a>
   <nav id="menu" aria-label="Разделы">
-    <a href="#fond" data-t="nav1">О проекте</a>
-    <a href="#how" data-t="nav2">Как подать заявку</a>
-    <a href="#courses" data-t="nav3">Направления</a>
-    <a href="#dates" data-t="nav4">Сроки</a>
-    <a href="#faq" data-t="nav5">Вопросы</a>
-    <a href="#contacts" data-t="nav6">Контакты</a>
+    <a href="#about" data-t="n1">О проекте</a>
+    <a href="#courses" data-t="n2">Направления</a>
+    <a href="#apply" data-t="n3">Как подать заявку</a>
+    <a href="#dates" data-t="n4">Сроки</a>
+    <a href="#faq" data-t="n5">Вопросы</a>
+    <a href="#contacts" data-t="n6">Контакты</a>
   </nav>
-  <select class="lang" id="lang" aria-label="Язык / Тіл"><option value="ru">Русский</option><option value="kz">Қазақша</option></select>
+  <select id="lang" aria-label="Язык / Тіл"><option value="ru">Русский</option><option value="kz">Қазақша</option></select>
   <span class="switch" id="switch" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" lang="ru" title="Русский" aria-pressed="true">RU</button><button type="button" data-l="kz" lang="kk" title="Қазақша" aria-pressed="false">KZ</button></span>
-  <a class="btn" href="#apply" data-t="apply">Подать заявку</a>
+  <a class="btn" href="#anketa" data-t="apply">Подать заявку</a>
   <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Меню / Мәзір"><i></i></button>
-</div>
-</div>
+</div></header>
 
-<header class="hero on-dark">
-  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+
+<main id="top">
+<section class="hero on-dark">
+  <div class="pic"><svg class="scene" viewBox="700 230 900 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2468"/><stop offset="1" stop-color="#a79ce6"/></linearGradient><clipPath id="win"><rect x="700" y="0" width="900" height="650"/></clipPath></defs>
   <rect width="1600" height="900" fill="#17143c"/>
   <g clip-path="url(#win)">
@@ -333,15 +266,10 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   </g>
   <path d="M700 0v650M1000 0v650M1300 0v650" stroke="#0f0e2b" stroke-width="16"/>
   <rect x="640" y="640" width="960" height="34" fill="#4a3f96"/><rect x="640" y="674" width="960" height="226" fill="#1d1949"/>
-  <g transform="translate(105 0)">
+  <g transform="translate(5 0)">
   <!-- монитор -->
   <path d="M1110 560h60l12 84h-84z" fill="#0f0e2b"/><rect x="1050" y="632" width="180" height="14" rx="7" fill="#0f0e2b"/>
-  <rect x="890" y="262" width="500" height="310" rx="18" fill="#0f0e2b"/><rect x="906" y="278" width="468" height="278" rx="8" fill="#f5f3ff"/>
-  <path d="M906 286a8 8 0 018-8h70v278h-70a8 8 0 01-8-8z" fill="#ddd6fe"/><circle cx="945" cy="312" r="16" fill="#7c3aed"/><path d="M924 350h42M924 374h42M924 398h28" stroke="#a78bfa" stroke-width="8" stroke-linecap="round"/>
-  <g fill="#e4defb"><rect x="1000" y="298" width="112" height="236" rx="10"/><rect x="1124" y="298" width="112" height="236" rx="10"/><rect x="1248" y="298" width="112" height="236" rx="10"/></g>
-  <g fill="#a78bfa"><rect x="1010" y="310" width="92" height="46" rx="8"/><rect x="1010" y="366" width="92" height="46" rx="8"/><rect x="1010" y="422" width="92" height="46" rx="8"/></g>
-  <g fill="#7c3aed"><rect x="1134" y="310" width="92" height="46" rx="8"/><rect x="1258" y="366" width="92" height="46" rx="8"/></g>
-  <rect x="1258" y="310" width="92" height="46" rx="8" fill="#00ccd4"/><path d="M1290 333l10 10 20-20" fill="none" stroke="#0f0e2b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="890" y="262" width="500" height="310" rx="18" fill="#0f0e2b"/><svg x="906" y="278" width="468" height="278" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice"><use id="screen" href="#a0"/></svg>
   <!-- кружка и цветок -->
   <g transform="translate(110 0)"><path d="M800 588h62v44a14 14 0 01-14 14h-34a14 14 0 01-14-14z" fill="#00ccd4"/><path d="M862 600h10a13 13 0 010 28h-10" fill="none" stroke="#00ccd4" stroke-width="8"/></g>
   <g transform="translate(-85 0)"><path d="M1486 590h76l-10 56h-56z" fill="#a79ce6"/><g fill="#2f7f8f"><path d="M1522 592q-62-30-66-104 58 22 68 98z"/><path d="M1526 592q-8-90 30-138 26 74-22 138z" fill="#3b9aa8"/><path d="M1530 592q14-66 66-84 0 62-60 86z"/></g></g>
@@ -356,182 +284,75 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
   <g transform="translate(0 -40)"><rect x="1010" y="776" width="260" height="180" rx="22" fill="#0f0e2b"/><path d="M1024 792h232" stroke="#4a3f96" stroke-width="6" stroke-linecap="round"/>
   <path d="M1018 800v-34h-46M1262 800v-34h46" fill="none" stroke="#0f0e2b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M984 766h-14M1296 766h14" stroke="#00ccd4" stroke-width="20" stroke-linecap="round"/></g>
   </g>
-</svg>
-  <!-- Есть настоящее фото? Положи hero.jpg рядом с этим файлом и убери стрелки комментария вокруг строки ниже
-  <img class="photo" src="hero.jpg" alt="">
-  -->
-  <div class="shade"></div>
-  <div class="ball b1"></div>
-  <div class="ball b2"></div>
-  <div class="wrap">
-    <div class="title">
-      <p class="over" data-t="over">Около 900 выпускников за семь сезонов</p>
-      <h1><span class="big" data-t="big">Цифровые</span> <span class="hand" data-t="hand">Профессии</span></h1>
-      <p class="lead" data-t="lead">Бесплатное онлайн-обучение для людей с&nbsp;инвалидностью, молодёжи и&nbsp;всех, кому нужна поддержка на&nbsp;старте.</p>
-      <a class="btn" href="#apply" data-t="apply">Подать заявку</a>
-    </div>
-  </div>
-</header>
-
-<main>
-<div class="wrap panels on-dark">
-  <div class="panel night">
-    <h2><em data-t="noexp">Опыт не нужен.</em> <span data-t="basics">Начнём с самых основ!</span></h2>
-    <p data-t="live">Живые занятия с преподавателями, практика, разбор домашних заданий и помощь с портфолио. К концу курса у вас будет готовый проект, который можно показать работодателю.</p>
-    <p data-t="langs">Учим онлайн, на русском и казахском, с сурдопереводом.</p>
-  </div>
-  <div class="panel bright">
-    <h2 data-t="join">Запишитесь на бесплатное обучение</h2>
-    <p data-t="need">Анкета короткая, на неё хватит пары минут.</p>
-    <div class="call">
-      <div class="phones">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0f0e2b"/><path d="M17 13l4 1 2 6-3 3c1.500 3 3 4.500 6 6l3-3 6 2 1 4c0 2-1.500 4-4 4-9 0-19-10-19-19 0-2.500 2-4 4-4z" fill="#fff"/></svg>
-        <span><a href="tel:+77089709152">+7 708 970 91 52</a><a href="tel:+77279709152">+7 727 970 91 52</a></span>
-      </div>
-      <a class="btn black" href="#apply" data-t="fill">Заполнить заявку</a>
-    </div>
-  </div>
-</div>
-
-<div class="edges">
-<section class="courses" id="courses" aria-labelledby="h-courses">
-  <div class="ball b3"></div>
-  <div class="wrap">
-    <h2 id="h-courses" data-t="choose">Выберите направление</h2>
-    <div class="cards">
-      <article class="card">
-        <div class="icons"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l11 16-7 15h-8l-7-15z"/><path d="M24 5v17"/><circle cx="24" cy="25" r="3"/><path d="M17 42h14"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l11 16-7 15h-8l-7-15z"/><path d="M24 5v17"/><circle cx="24" cy="25" r="3"/><path d="M17 42h14"/></svg></div>
-        <h3><a href="#apply" data-dir="UX/UI + AI">UX/UI + AI</a></h3>
-        <p data-t="d1">Проектируем сайты и приложения, которыми удобно пользоваться. Figma, прототипы и ИИ в помощь. Уметь рисовать не нужно.</p>
-        <div class="art"><svg viewBox="0 0 360 210" aria-hidden="true"><rect width="360" height="210" fill="#17143c"/><rect x="44" y="26" width="98" height="184" rx="14" fill="#f5f3ff"/><rect x="56" y="42" width="74" height="54" rx="8" fill="#7c3aed"/><path d="M56 112h58M56 128h74M56 144h44" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><rect x="56" y="162" width="74" height="22" rx="11" fill="#0f0e2b"/><rect x="178" y="44" width="140" height="106" rx="10" fill="#f5f3ff"/><circle cx="206" cy="74" r="14" fill="#a78bfa"/><path d="M232 68h66M232 84h42" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><rect x="192" y="108" width="112" height="28" rx="14" fill="#7c3aed"/><rect x="184" y="100" width="128" height="44" fill="none" stroke="#00ccd4" stroke-width="3"/><g fill="#fff" stroke="#00ccd4" stroke-width="3"><path d="M179 95h10v10h-10zM307 95h10v10h-10zM179 139h10v10h-10zM307 139h10v10h-10z"/></g><path d="M300 150l0 40 11-10 8 17 10-5-8-17 15-1z" fill="#fff" stroke="#17143c" stroke-width="3" stroke-linejoin="round"/></svg></div>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="card">
-        <div class="icons"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="5"/><path d="M18 7v34M30 7v34M9 15h5M9 22h5M22 15h4M34 15h5M34 22h5M34 29h5"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="5"/><path d="M18 7v34M30 7v34M9 15h5M9 22h5M22 15h4M34 15h5M34 22h5M34 29h5"/></svg></div>
-        <h3><a href="#apply" data-dir="CRM + AI">CRM + AI</a></h3>
-        <p data-t="d2">Настраиваем заявки и клиентскую базу так, чтобы бизнес никого не терял. Для тех, кто любит порядок и логику.</p>
-        <div class="art"><svg viewBox="0 0 360 210" aria-hidden="true"><rect width="360" height="210" fill="#17143c"/><g fill="#231e55"><rect x="24" y="24" width="96" height="186" rx="10"/><rect x="132" y="24" width="96" height="186" rx="10"/><rect x="240" y="24" width="96" height="186" rx="10"/></g><g fill="#a79ce6"><rect x="34" y="36" width="76" height="42" rx="8"/><rect x="34" y="88" width="76" height="42" rx="8"/><rect x="34" y="140" width="76" height="42" rx="8"/><rect x="142" y="36" width="76" height="42" rx="8"/></g><rect x="250" y="36" width="76" height="42" rx="8" fill="#00ccd4"/><path d="M276 57l9 9 17-18" fill="none" stroke="#0f0e2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="88" width="76" height="42" rx="8" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="7 6"/><g transform="rotate(-7 220 130)"><rect x="168" y="100" width="104" height="58" rx="10" fill="#7c3aed"/><circle cx="190" cy="122" r="9" fill="#fff"/><path d="M208 120h48M184 142h66" stroke="#ddd6fe" stroke-width="7" stroke-linecap="round"/></g><path d="M250 146l0 40 11-10 8 17 10-5-8-17 15-1z" fill="#fff" stroke="#17143c" stroke-width="3" stroke-linejoin="round"/></svg></div>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="card">
-        <div class="icons"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="3"/><rect x="27" y="27" width="15" height="15" rx="3"/><rect x="6" y="27" width="15" height="15" rx="3"/><path d="M34.500 7v14M27.500 14h14"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="3"/><rect x="27" y="27" width="15" height="15" rx="3"/><rect x="6" y="27" width="15" height="15" rx="3"/><path d="M34.500 7v14M27.500 14h14"/></svg></div>
-        <h3><a href="#apply" data-dir="No Code + AI">No Code + AI</a></h3>
-        <p data-t="d3">Собираем сайты и ботов из готовых блоков, без программирования. ИИ помогает с текстами и логикой.</p>
-        <div class="art"><svg viewBox="0 0 360 210" aria-hidden="true"><rect width="360" height="210" fill="#17143c"/><g fill="none" stroke="#a79ce6" stroke-width="4"><path d="M124 66h26q14 0 14 14v24q0 14 14 14h18M124 150h26q14 0 14-14v-20"/><path d="M282 118h14"/></g><rect x="32" y="42" width="92" height="48" rx="12" fill="#f5f3ff"/><circle cx="54" cy="66" r="9" fill="#7c3aed"/><path d="M72 60h36M72 73h22" stroke="#a79ce6" stroke-width="6" stroke-linecap="round"/><rect x="32" y="126" width="92" height="48" rx="12" fill="#a79ce6"/><path d="M48 144h58M48 157h36" stroke="#17143c" stroke-width="6" stroke-linecap="round"/><rect x="194" y="86" width="90" height="64" rx="14" fill="#7c3aed"/><path d="M226 104l-13 14 13 14M252 104l13 14-13 14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="316" cy="118" r="20" fill="#00ccd4"/><path d="M307 118l7 7 12-13" fill="none" stroke="#0f0e2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="card">
-        <div class="icons"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5a19 19 0 100 38c4 0 5-3 3.500-6s0-6 4-6h5c4 0 6.500-3 6.500-8C43 12 34 5 24 5z"/><circle cx="15" cy="22" r="2"/><circle cx="22" cy="14" r="2"/><circle cx="32" cy="16" r="2"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5a19 19 0 100 38c4 0 5-3 3.500-6s0-6 4-6h5c4 0 6.500-3 6.500-8C43 12 34 5 24 5z"/><circle cx="15" cy="22" r="2"/><circle cx="22" cy="14" r="2"/><circle cx="32" cy="16" r="2"/></svg></div>
-        <h3><a href="#apply" data-dir="Графический дизайн" data-t="t4">Графический дизайн</a></h3>
-        <p data-t="d4">Делаем логотипы, афиши и картинки для соцсетей. Учимся сочетать цвет, шрифт и композицию.</p>
-        <div class="art"><svg viewBox="0 0 360 210" aria-hidden="true"><rect width="360" height="210" fill="#17143c"/><g transform="rotate(-5 110 110)"><rect x="50" y="28" width="118" height="160" rx="8" fill="#f5f3ff"/><circle cx="128" cy="76" r="32" fill="#7c3aed"/><path d="M62 132l34-52 34 52z" fill="#00ccd4"/><path d="M64 152h88M64 168h54" stroke="#0f0e2b" stroke-width="8" stroke-linecap="round"/></g><g><rect x="214" y="36" width="50" height="50" rx="10" fill="#7c3aed"/><rect x="274" y="36" width="50" height="50" rx="10" fill="#00ccd4"/><rect x="214" y="96" width="50" height="50" rx="10" fill="#a79ce6"/><rect x="274" y="96" width="50" height="50" rx="10" fill="#f5f3ff"/></g><path d="M216 172h106" stroke="#4a3f96" stroke-width="8" stroke-linecap="round"/><circle cx="286" cy="172" r="12" fill="#fff"/></svg></div>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="card">
-        <div class="icons"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20v9h7l17 9V11l-17 9z"/><path d="M14 29l3 11h6l-3-9M37 18c3 3 3 10 0 13"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20v9h7l17 9V11l-17 9z"/><path d="M14 29l3 11h6l-3-9M37 18c3 3 3 10 0 13"/></svg></div>
-        <h3><a href="#apply" data-dir="SMM">SMM</a></h3>
-        <p data-t="d5">Ведём соцсети для бизнеса: план публикаций, тексты, визуал и общение с подписчиками.</p>
-        <div class="art"><svg viewBox="0 0 360 210" aria-hidden="true"><rect width="360" height="210" fill="#17143c"/><rect x="112" y="18" width="116" height="220" rx="18" fill="#f5f3ff"/><circle cx="136" cy="44" r="10" fill="#7c3aed"/><path d="M154 44h48" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><rect x="124" y="64" width="92" height="76" rx="8" fill="#a79ce6"/><path d="M124 132l28-34 20 22 14-14 30 34h-84z" fill="#7c3aed"/><path d="M126 158h64M126 174h40" stroke="#a79ce6" stroke-width="7" stroke-linecap="round"/><path d="M246 48h72a12 12 0 0112 12v28a12 12 0 01-12 12h-44l-16 14v-14h-12a12 12 0 01-12-12V60a12 12 0 0112-12z" fill="#7c3aed"/><path d="M282 90l-15-15a8.500 8.500 0 0115-9 8.500 8.500 0 0115 9z" fill="#fff"/><path d="M26 92h60a12 12 0 0112 12v24a12 12 0 01-12 12H60l-14 13v-13H26a12 12 0 01-12-12v-24a12 12 0 0112-12z" fill="#00ccd4"/><path d="M32 110h48M32 123h30" stroke="#0f0e2b" stroke-width="6" stroke-linecap="round"/></svg></div>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="card">
-        <div class="icons"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 18.500v11l8-5.500zM21 9h6"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 18.500v11l8-5.500zM21 9h6"/></svg></div>
-        <h3><a href="#apply" data-dir="Мобилография" data-t="t6">Мобилография</a></h3>
-        <p data-t="d6">Снимаем и монтируем ролики на телефон: свет, кадр, звук и обработка. Дорогая камера не нужна.</p>
-        <div class="art"><svg viewBox="0 0 360 210" aria-hidden="true"><rect width="360" height="210" fill="#17143c"/><rect x="48" y="24" width="264" height="124" rx="18" fill="#0f0e2b" stroke="#a79ce6" stroke-width="5"/><rect x="66" y="36" width="228" height="100" rx="8" fill="#554a9f"/><circle cx="244" cy="66" r="15" fill="#f5f3ff"/><path d="M66 136l56-62 36 38 30-28 58 52z" fill="#a79ce6"/><path d="M130 36v100M212 36v100M66 69h228M66 103h228" stroke="#fff" stroke-width="2" opacity=".35"/><circle cx="84" cy="52" r="6" fill="#ff5a5a"/><circle cx="180" cy="86" r="20" fill="#7c3aed"/><path d="M174 76v20l15-10z" fill="#fff"/><g><rect x="48" y="164" width="84" height="28" rx="6" fill="#7c3aed"/><rect x="138" y="164" width="106" height="28" rx="6" fill="#a79ce6"/><rect x="250" y="164" width="62" height="28" rx="6" fill="#00ccd4"/></g><path d="M184 154v40" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-    </div>
-  </div>
+</svg></div>
+  <div class="wrap"><div class="text">
+    <h1><span class="big" data-t="big">Бесплатное обучение</span> <span class="hand" data-t="hand">цифровым профессиям</span></h1>
+    <p class="lead" data-t="lead">Онлайн-курсы для людей с&nbsp;инвалидностью, молодёжи и&nbsp;людей из&nbsp;социально уязвимых групп.</p>
+    <div id="pickbox"><fieldset class="pick" id="pick"><legend data-t="ask">Чему хотите научиться?</legend>
+      <label><input type="radio" name="pick" value="UX/UI + AI"><span><b data-t="o1">Делать дизайн сайтов</b><small>UX/UI + AI</small></span></label>
+      <label><input type="radio" name="pick" value="CRM + AI"><span><b data-t="o2">Настраивать учёт клиентов</b><small>CRM + AI</small></span></label>
+      <label><input type="radio" name="pick" value="No Code + AI"><span><b data-t="o3">Собирать сайты и ботов без кода</b><small>No Code + AI</small></span></label>
+      <label><input type="radio" name="pick" value="Графический дизайн"><span><b data-t="o4">Рисовать логотипы и афиши</b><small data-t="t4">Графический дизайн</small></span></label>
+      <label><input type="radio" name="pick" value="SMM"><span><b data-t="o5">Вести соцсети</b><small>SMM</small></span></label>
+      <label><input type="radio" name="pick" value="Мобилография"><span><b data-t="o6">Снимать видео на телефон</b><small data-t="t6">Мобилография</small></span></label>
+    </fieldset></div>
+    <p class="go"><a class="btn" id="heroGo" href="#anketa" data-t="apply">Подать заявку</a> <a href="#courses" data-t="more">Не знаете, что выбрать?</a></p>
+  </div></div>
 </section>
 
-<section class="terms on-dark" id="terms" aria-labelledby="h-terms">
-  <div class="ball b4"></div> <!-- один круг на две секции: сверху белая, снизу тёмная -->
-  <div class="wrap">
-    <h2 id="h-terms" data-t="terms">Условия участия</h2>
-    <div class="grid4">
-      <p><b data-t="w">Для кого</b><span data-t="w1">Люди с инвалидностью, молодёжь и социально уязвимые группы. Опыт не нужен.</span></p>
-      <p><b data-t="free">Бесплатно</b><span data-t="free1">Платить не нужно. Фонд учит в партнёрстве с компанией «Шеврон».</span></p>
-      <p><b data-t="on">Онлайн</b><span data-t="on1">Из любого региона, на русском и казахском, с сурдопереводом.</span></p>
-      <p><b data-t="mon">3–4 месяца</b><span data-t="mon1">Вебинары, домашние задания и защита своего проекта.</span></p>
-    </div>
-    <h2 id="how" data-t="how">Как попасть</h2>
-    <ol class="steps">
-      <li><i aria-hidden="true">1</i><h3 data-t="s1">Заявка</h3><p data-t="s1t">Заполните форму на этой странице, это займёт пару минут.</p></li>
-      <li><i aria-hidden="true">2</i><h3 data-t="s2">Тест</h3><p data-t="s2t">Проверим, что вы уверенно работаете с компьютером, файлами и интернетом.</p></li>
-      <li><i aria-hidden="true">3</i><h3 data-t="s3">Интервью</h3><p data-t="s3t">Фонд сам свяжется с вами и позовёт на онлайн-разговор, минут на 5–10.</p></li>
+
+<section id="about"><div class="wrap two">
+  <div>
+    <h2 data-t="aboutH">О проекте</h2>
+    <p data-t="p1">Мы, фонд ITeachMe, учим цифровым профессиям с 2020 года. Это первый фонд в Казахстане, где такие курсы идут с сурдопереводом.</p>
+    <p data-t="p2">За семь сезонов нам прислали больше 7000 заявок. Курсы закончили около 900 человек, и 90% из них нашли работу.</p>
+  </div>
+  <div>
+    <h3 data-t="condH">Условия участия</h3>
+    <dl class="rows">
+      <div><dt data-t="w1">Цена</dt><dd data-t="w1t">Бесплатно для всех, кто прошёл отбор. Учим в партнёрстве с компанией «Шеврон».</dd></div>
+      <div><dt data-t="w2">Где</dt><dd data-t="w2t">Онлайн, из любого города или села Казахстана.</dd></div>
+      <div><dt data-t="w3">Язык</dt><dd data-t="w3t">Русский и казахский, с сурдопереводом.</dd></div>
+      <div><dt data-t="w4">Что нужно</dt><dd data-t="w4t">Компьютер и интернет. Опыт не нужен, начинаем с основ.</dd></div>
+      <div><dt data-t="w5">Как учимся</dt><dd data-t="w5t">Занятия с преподавателем, домашние задания с разбором.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+
+<section class="soft" id="courses"><div class="wrap">
+  <h2 data-t="n2">Направления</h2>
+  <ul class="dirs">
+    <li><svg class="art" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a1"/></svg><h3><span data-t="o1">Делать дизайн сайтов</span><small>UX/UI + AI</small></h3><p data-t="d1">Куда поставить кнопку, чтобы её нашли? Сколько вопросов оставить в анкете? Решаете это и собираете экраны в Figma. Уметь рисовать не нужно. К концу курса сделаете дизайн страницы или простого приложения.</p><a href="#anketa" data-dir="UX/UI + AI" data-t="choose">Выбрать</a></li>
+    <li><svg class="art" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a2"/></svg><h3><span data-t="o2">Настраивать учёт клиентов</span><small>CRM + AI</small></h3><p data-t="d2">В CRM хранятся заявки и клиенты: кто звонил, кто ждёт ответа, кому пора перезвонить. Вы учитесь её настраивать. К концу курса соберёте учебную CRM для небольшого бизнеса.</p><a href="#anketa" data-dir="CRM + AI" data-t="choose">Выбрать</a></li>
+    <li><svg class="art" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a3"/></svg><h3><span data-t="o3">Собирать сайты и ботов без кода</span><small>No Code + AI</small></h3><p data-t="d3">Сайт или бот складывается из готовых блоков, как конструктор. С текстами и логикой помогает ИИ.</p><a href="#anketa" data-dir="No Code + AI" data-t="choose">Выбрать</a></li>
+    <li><svg class="art" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a4"/></svg><h3><span data-t="o4">Рисовать логотипы и афиши</span><small data-t="t4">Графический дизайн</small></h3><p data-t="d4">И картинки для соцсетей тоже. Учитесь подбирать цвет и шрифт и расставлять всё по местам.</p><a href="#anketa" data-dir="Графический дизайн" data-t="choose">Выбрать</a></li>
+    <li><svg class="art" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a5"/></svg><h3><span data-t="o5">Вести соцсети</span><small>SMM</small></h3><p data-t="d5">План публикаций, тексты, картинки, ответы подписчикам. Всё это для страницы какого-нибудь бизнеса.</p><a href="#anketa" data-dir="SMM" data-t="choose">Выбрать</a></li>
+    <li><svg class="art" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a6"/></svg><h3><span data-t="o6">Снимать видео на телефон</span><small data-t="t6">Мобилография</small></h3><p data-t="d6">Свет, кадр, звук и монтаж. Хватит обычного телефона.</p><a href="#anketa" data-dir="Мобилография" data-t="choose">Выбрать</a></li>
+  </ul>
+</div></section>
+
+
+<section class="apply" id="apply"><div class="wrap">
+  <div class="aside on-dark">
+    <h2 data-t="n3">Как подать заявку</h2>
+    <ol class="steps" id="steps">
+      <li class="now"><i>1</i><h3 data-t="s1">Заполните анкету</h3><p data-t="s1t">Девять вопросов, минут пять.</p></li>
+      <li><i>2</i><h3 data-t="s2">Пройдите тест</h3><p data-t="s2t">Проверим, умеете ли вы работать с файлами и интернетом.</p></li>
+      <li><i>3</i><h3 data-t="s3">Поговорите с нами</h3><p data-t="s3t">Сами свяжемся и позовём на онлайн-интервью, минут на 5–10.</p></li>
     </ol>
+    <h3 id="dates" data-t="n4">Сроки</h3>
+    <dl class="rows">
+      <div><dt data-t="k1">Начало</dt><dd data-t="k1t">Дату нового набора объявим отдельно</dd></div>
+      <div><dt data-t="k2">Учёба</dt><dd data-t="k2t">3–4 месяца</dd></div>
+      <div><dt data-t="k3">В конце</dt><dd data-t="k3t">Защита своего проекта</dd></div>
+    </dl>
+    <p class="help"><span data-t="help">Не получается заполнить? Позвоните:</span> <a href="tel:+77089709152">+7 708 970 91 52</a></p>
   </div>
-</section>
-</div>
-
-<section id="fond" aria-labelledby="h-fond">
-  <div class="wrap about">
-    <div>
-      <h2 id="h-fond" data-t="about">О фонде ITeachMe</h2>
-      <p data-t="about1">С 2020 года фонд учит цифровым профессиям людей с инвалидностью, молодёжь и людей из социально уязвимых групп. Это первый фонд в Казахстане, который ведёт такие курсы с сурдопереводом.</p>
-    </div>
-    <div class="nums">
-      <p><b>7000+</b><span data-t="n1">заявок за первые семь сезонов</span></p>
-      <p><b>≈ 900</b><span data-t="n2">учеников закончили курсы</span></p>
-      <p><b>90%</b><span data-t="n3">из них нашли работу</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="dates on-dark" id="dates" aria-labelledby="h-dates">
-  <div class="wrap">
-    <h2 id="h-dates" data-t="dates">Сроки</h2>
-    <ol>
-      <li><h3 data-t="k1">Приём заявок</h3><p data-t="k1t">Даты нового набора объявит фонд.</p></li>
-      <li><h3 data-t="k2">Тест и интервью</h3><p data-t="k2t">Пройдите тест на компьютерную грамотность. Потом фонд позовёт вас на интервью.</p></li>
-      <li><h3 data-t="k3">Обучение</h3><p data-t="k3t">3–4 месяца онлайн: вебинары, задания, портфолио.</p></li>
-      <li><h3 data-t="k4">Защита проекта</h3><p data-t="k4t">Покажете готовую работу и ответите на вопросы.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="more" id="faq" aria-labelledby="h-get">
-  <div class="wrap">
-    <div>
-      <h2 id="h-get" data-t="get">Что вы получите</h2>
-      <ul class="gets">
-        <li data-t="r1">Живые онлайн-занятия с преподавателями</li>
-        <li data-t="r2">Практику и разбор домашних заданий</li>
-        <li data-t="r3">Обучение с самых основ</li>
-        <li data-t="r4">Готовый проект для портфолио</li>
-        <li data-t="r5">Сурдоперевод на занятиях</li>
-        <li data-t="r6">Подготовку к стажировке и работе</li>
-      </ul>
-    </div>
-    <div>
-      <h2 data-t="faq">Частые вопросы</h2>
-      <details class="q"><summary data-t="q1">Обучение точно бесплатное?</summary><p><span data-t="a1">Да, платить за обучение не нужно.</span></p></details>
-      <details class="q"><summary data-t="q2">Достаточно заполнить анкету?</summary><p><span data-t="a2">Нет, это первый шаг. Потом будет тест на компьютерную грамотность и короткое онлайн-интервью.</span></p></details>
-      <details class="q"><summary data-t="q3">Я плохо пользуюсь компьютером. Можно мне?</summary><p><span data-t="a3">Да. Сначала посмотрите бесплатный видеокурс фонда, а потом сдавайте тест:</span> <a href="https://iteachme.kz/computer/ru" target="_blank" rel="noopener">на русском</a>, <a href="https://iteachme.kz/computer/kaz" target="_blank" rel="noopener" lang="kk">қазақша</a></p></details>
-      <details class="q"><summary data-t="q4">Можно учиться из другого города или села?</summary><p><span data-t="a4">Да, все занятия онлайн. Нужен только интернет.</span></p></details>
-      <details class="q"><summary data-t="q5">На каком языке идут занятия?</summary><p><span data-t="a5">На русском и казахском, с сурдопереводом.</span></p></details>
-      <details class="q"><summary data-t="q6">Поможете найти работу?</summary><p><span data-t="a6">Поможем собрать портфолио и подготовиться к первым заданиям, стажировкам и поиску работы. Остальное зависит от вашей активности.</span></p></details>
-    </div>
-  </div>
-</section>
-
-<section class="apply" id="apply" aria-labelledby="h-apply">
-  <div class="ball b5"></div>
-  <div class="wrap">
-    <div class="say on-dark">
-      <h2 id="h-apply" data-t="apply">Подать заявку</h2>
-      <p id="note" data-t="all">Заполните все поля. После отправки вы увидите номер заявки, а фонд свяжется с вами по телефону или почте.</p>
-      <h3 data-t="ask">Вопросы по заявке</h3>
-      <dl class="contact">
-        <dt data-t="tels">Телефоны:</dt>
-        <dd><a href="tel:+77089709152">+7 708 970 91 52</a><a href="tel:+77279709152">+7 727 970 91 52</a></dd>
-        <dt data-t="mail">Электронная почта:</dt>
-        <dd><a href="mailto:iteachme2020@gmail.com">iteachme2020@gmail.com</a></dd>
-      </dl>
-    </div>
-    <div>
+  <div id="anketa">
     <form id="form" novalidate>
+      <label class="full"><span data-t="f5">Направление</span>
+        <select id="direction" name="direction" aria-describedby="e-direction"><option value="" data-t="pick">Выберите</option></select><span class="err" id="e-direction"></span></label>
       <fieldset><legend data-t="g1">О вас</legend>
         <label class="full"><span data-t="f1">ФИО</span> <input id="fio" name="fio" autocomplete="name" aria-describedby="e-fio"><span class="err" id="e-fio"></span></label>
         <label><span data-t="f7">Возраст</span> <input id="age" name="age" inputmode="numeric" maxlength="3" aria-describedby="e-age"><span class="err" id="e-age"></span></label>
@@ -545,17 +366,10 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
         <label><span data-t="f2">Телефон</span> <input id="phone" name="phone" type="tel" placeholder="+7 700 000 00 00" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
         <label><span data-t="f3">Электронная почта</span> <input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></label>
       </fieldset>
-      <fieldset><legend data-t="g3">Обучение</legend>
-        <label class="full"><span data-t="f5">Направление</span>
-        <select id="direction" name="direction" aria-describedby="e-direction">
-          <option value="" data-t="pick">Выберите</option><option value="UX/UI + AI">UX/UI + AI</option><option value="CRM + AI">CRM + AI</option><option value="No Code + AI">No Code + AI</option><option value="Графический дизайн" data-t="t4">Графический дизайн</option><option value="SMM">SMM</option><option value="Мобилография" data-t="t6">Мобилография</option>
-        </select><span class="err" id="e-direction"></span></label>
-        <label class="full"><span data-t="f6">Кратко о себе и почему хотите учиться</span> <textarea id="about" name="about" rows="5" maxlength="1000" aria-describedby="e-about"></textarea><span class="err" id="e-about"></span></label>
-      </fieldset>
+      <label class="full"><span data-t="f6">Кратко о себе и почему хотите учиться</span> <textarea id="about2" name="about" rows="4" maxlength="1000" aria-describedby="h-about e-about2"></textarea><span class="hint" id="h-about" data-t="f6h">Двух-трёх предложений хватит.</span><span class="err" id="e-about2"></span></label>
       <div class="full">
         <label class="check"><input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="e-consent"> <span data-t="ok">Согласен на обработку персональных данных</span></label>
         <span class="err" id="e-consent"></span>
-        <!-- ЧЕРНОВИК: текст должен утвердить фонд. Перевод ниже, ключи c0–c12 -->
         <details class="data"><summary data-t="c0">Что будет с моими данными</summary>
           <dl>
             <dt data-t="c1">Кто отвечает</dt><dd><span data-t="c2">Общественный фонд «ITeachMe» центр развития компетенций, БИН 200340016068, Алматы, ул. Рыскулбекова, 28/5.</span></dd>
@@ -570,171 +384,129 @@ footer .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; 
       <div class="full"><button class="btn" id="send" data-t="send">Отправить заявку</button> <p class="err" id="msg" role="alert"></p></div>
     </form>
     <div id="shut" tabindex="-1" hidden><h3 data-t="shut">Приём заявок закрыт</h3><p data-t="shut1">Следите за новостями фонда, чтобы не пропустить новый набор.</p></div>
-    <div id="done" tabindex="-1" hidden><h3 id="done-text"></h3><p data-t="done1">Фонд рассмотрит её и свяжется с вами по телефону или почте.</p></div>
-    </div>
+    <div id="done" tabindex="-1" hidden><h3 id="done-text"></h3><p data-t="done1">Мы посмотрим её и свяжемся с вами по телефону или почте. Следующий шаг: тест.</p></div>
   </div>
-</section>
+</div></section>
+
+
+<section id="faq"><div class="wrap">
+  <h2 data-t="n5" style="margin-bottom:2rem">Вопросы</h2>
+  <div class="qa">
+    <div><h3 data-t="q1">Я плохо пользуюсь компьютером. Можно мне?</h3><p><span data-t="a1">Да. Сначала посмотрите наш бесплатный видеокурс, потом сдавайте тест:</span> <a href="https://iteachme.kz/computer/ru" target="_blank" rel="noopener">на русском</a>, <a href="https://iteachme.kz/computer/kaz" target="_blank" rel="noopener" lang="kk">қазақша</a></p></div>
+    <div><h3 data-t="q3">О чём спросят на интервью?</h3><p data-t="a3">Почему хотите учиться, готовы ли заниматься и есть ли у вас возможность участвовать.</p></div>
+    <div><h3 data-t="q4">Поможете найти работу?</h3><p data-t="a4">Поможем с резюме, портфолио и подготовкой к собеседованию, а ещё с первыми заказами и стажировками. Место не гарантируем: это зависит и от вас.</p></div>
+    <div><h3 data-t="q2">Что будет в конце курса?</h3><p data-t="a2">Защитите свой проект, он останется у вас в портфолио. В восьмом наборе лучших выпускников везут на награждение в Астану, дорога, жильё и питание оплачены. Условия нового набора объявим отдельно.</p></div>
+  </div>
+</div></section>
 </main>
 
 <footer class="on-dark" id="contacts"><div class="wrap">
-  <span class="brand"><span class="logo"></span><span><b>ITeachMe</b><small data-t="center">Центр развития компетенций</small></span></span>
-  <address><span data-t="org">Общественный фонд «ITeachMe»</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D1%8B%D1%81%D0%BA%D1%83%D0%BB%D0%B1%D0%B5%D0%BA%D0%BE%D0%B2%D0%B0%2028%2F5" target="_blank" rel="noopener" data-t="addr">Алматы, ул. Рыскулбекова, 28/5</a></address>
-  <dl class="contact">
-    <dt data-t="tels">Телефоны:</dt>
-    <dd><a href="tel:+77089709152">+7 708 970 91 52</a><a href="tel:+77279709152">+7 727 970 91 52</a></dd>
-    <dt data-t="mail">Электронная почта:</dt>
-    <dd><a href="mailto:iteachme2020@gmail.com">iteachme2020@gmail.com</a></dd>
-  </dl>
-  <div class="contacts">
-  <p class="links"><a href="https://iteachme.kz/onas" target="_blank" rel="noopener">iteachme.kz</a></p>
-  <p class="social">
-    <a href="https://www.instagram.com/iteachme.kz/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
+  <h2 data-t="n6">Контакты</h2>
+  <div><a href="tel:+77089709152">+7 708 970 91 52</a><br><a href="tel:+77279709152">+7 727 970 91 52</a><br><a href="mailto:iteachme2020@gmail.com">iteachme2020@gmail.com</a></div>
+  <address><span data-t="org">Общественный фонд «ITeachMe»</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D1%8B%D1%81%D0%BA%D1%83%D0%BB%D0%B1%D0%B5%D0%BA%D0%BE%D0%B2%D0%B0%2028%2F5" target="_blank" rel="noopener" data-t="addr">Алматы, ул. Рыскулбекова, 28/5</a><br><a href="https://iteachme.kz/onas" target="_blank" rel="noopener">iteachme.kz</a></address>
+  <p class="social"><a href="https://www.instagram.com/iteachme.kz/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
     <a href="https://www.facebook.com/Iteachme.kz/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a>
     <a href="https://www.tiktok.com/@iteachme_kz" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg></a>
     <a href="https://www.linkedin.com/company/iteachme/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
-    <a href="https://www.youtube.com/@iteachme9815" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a>
-  </p>
-  </div>
+    <a href="https://www.youtube.com/@iteachme9815" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a></p>
 </div></footer>
 
-<script>
-const URL_SKRIPTA = 'https://script.google.com/macros/s/AKfycbyQKwsqhLpP8C_7wYGAn2Fpa9VONYHypHhHwkyTOYz6PGpJrgzBCYP8-aQVaIKncAS0/exec';   // тот же адрес на /exec, что в test-form.html
+<div class="cta" id="cta"><a class="btn" href="#anketa" data-t="apply">Подать заявку</a></div>
 
-const el = id => document.getElementById(id);
-const FIELDS = ['fio', 'age', 'city', 'edu', 'disab', 'phone', 'email', 'direction', 'about', 'consent'];   // порядок как на странице
+<script>
+const URL_SKRIPTA = 'https://script.google.com/macros/s/AKfycbyQKwsqhLpP8C_7wYGAn2Fpa9VONYHypHhHwkyTOYz6PGpJrgzBCYP8-aQVaIKncAS0/exec';   // адрес приёма заявок, проект 1 в Google Apps Script
+
+const el = id => document.getElementById(id), all = s => document.querySelectorAll(s);
+const FIELDS = ['direction', 'fio', 'age', 'city', 'edu', 'disab', 'phone', 'email', 'about2', 'consent'];   // порядок как на странице
+const DIRS = ['UX/UI + AI', 'CRM + AI', 'No Code + AI', 'Графический дизайн', 'SMM', 'Мобилография'];        // так направления записаны в таблице
 
 // ПЕРЕВОДЫ. Русский текст стоит в самой странице, здесь казахский.
 // Ключ слева совпадает с data-t у элемента. Меняешь текст на странице, поправь и тут
 const TEXT = {
   ru: {
-    sending: "Отправляем...",
-    sent: "Заявка №{id} отправлена",
-    fail: "Не получилось отправить. Текст сохранился, попробуйте ещё раз.",
-    eEmpty: "Заполните это поле",
-    eDir: "Выберите вариант",
-    eFio: "Напишите имя и фамилию буквами",
-    eAge: "Напишите возраст числом, например 25",
-    eCity: "Напишите город буквами",
-    ePhone: "Нужен номер из 11 цифр, начинается с +7 или 8",
-    eMail: "Проверьте адрес, например name@example.com",
-    eOk: "Без согласия заявку отправить нельзя"
+    sending: "Отправляем...", sent: "Заявка №{id} отправлена", fail: "Не получилось отправить. Текст сохранился, попробуйте ещё раз.", eAll: "Проверьте отмеченные поля: {n}",
+    eEmpty: "Заполните это поле", eDir: "Выберите вариант", eFio: "Напишите имя и фамилию буквами", eAge: "Напишите возраст числом, например 25", eCity: "Напишите город буквами",
+    ePhone: "Нужен номер из 11 цифр, начинается с +7 или 8", eMail: "Проверьте адрес, например name@example.com", eOk: "Без согласия заявку отправить нельзя"
   },
   kz: {
-    title: "ITeachMe: цифрлық мамандықтарға тегін оқыту",
-    skip: "Бірден өтінімге",
-    center: "Құзыреттерді дамыту орталығы",
-    nav1: "Жоба туралы", nav2: "Қалай өтінім беруге болады", nav3: "Бағыттар", nav4: "Мерзімі", nav5: "Сұрақтар", nav6: "Байланыс",
-    dates: "Мерзімі", k1: "Өтінім қабылдау", k1t: "Жаңа қабылдаудың күндерін қор хабарлайды.", k2: "Тест және сұхбат", k2t: "Компьютерлік сауаттылық тестінен өтіңіз. Содан кейін қор сізді сұхбатқа шақырады.", k3: "Оқу", k3t: "3–4 ай онлайн: вебинарлар, тапсырмалар, портфолио.", k4: "Жобаны қорғау", k4t: "Дайын жұмысыңызды көрсетіп, сұрақтарға жауап бересіз.",
-    apply: "Өтінім беру",
-    over: "Жеті маусымда 900-ге жуық түлек",
-    big: "Цифрлық",
-    hand: "Мамандықтар",
-    lead: "Мүгедектігі бар адамдарға, жастарға және бастапқы қолдау қажет жандардың бәріне арналған тегін онлайн оқыту.",
-    noexp: "Тәжірибе қажет емес.",
-    basics: "Ең негізінен бастаймыз!",
-    live: "Оқытушылармен тікелей сабақтар, практика, үй тапсырмаларын талдау және портфолио жасауға көмек. Курс соңында жұмыс берушіге көрсетуге болатын дайын жобаңыз болады.",
-    langs: "Онлайн оқытамыз: қазақ және орыс тілдерінде, сурдоаудармамен.",
-    join: "Тегін оқуға жазылыңыз",
-    need: "Сауалнама қысқа, бірер минут жетеді.",
-    fill: "Өтінімді толтыру",
-    choose: "Бағытты таңдаңыз",
-    d1: "Қолдануға ыңғайлы сайттар мен қосымшаларды жобалаймыз. Figma, прототиптер және көмекші ЖИ. Сурет сала білу міндетті емес.",
-    d2: "Бизнес ешкімді жоғалтпауы үшін өтінімдер мен клиенттер базасын баптаймыз. Тәртіп пен логиканы ұнататындарға.",
-    d3: "Сайттар мен боттарды дайын блоктардан бағдарламалаусыз құрастырамыз. ЖИ мәтін мен логикаға көмектеседі.",
-    t4: "Графикалық дизайн",
-    d4: "Логотиптер, афишалар және әлеуметтік желілерге арналған суреттер жасаймыз. Түс, қаріп және композицияны үйлестіруді үйренеміз.",
-    d5: "Бизнеске арналған әлеуметтік желілерді жүргіземіз: жарияланым жоспары, мәтін, визуал және жазылушылармен қарым-қатынас.",
-    t6: "Мобилография",
-    d6: "Роликтерді телефонға түсіріп, монтаждаймыз: жарық, кадр, дыбыс және өңдеу. Қымбат камера қажет емес.",
-    terms: "Қатысу шарттары",
-    w: "Кімдерге",
-    w1: "Мүгедектігі бар адамдар, жастар және әлеуметтік осал топтар. Тәжірибе қажет емес.",
-    free: "Тегін",
-    free1: "Ақы төлеудің қажеті жоқ. Қор «Шеврон» компаниясымен серіктестікте оқытады.",
-    on: "Онлайн",
-    on1: "Кез келген өңірден, қазақ және орыс тілдерінде, сурдоаудармамен.",
-    mon: "3–4 ай",
-    mon1: "Вебинарлар, үй тапсырмалары және өз жобаңызды қорғау.",
-    how: "Қалай қатысуға болады",
-    s1: "Өтінім",
-    s1t: "Осы беттегі форманы толтырыңыз, бұл бірер минут алады.",
-    s2: "Тест",
-    s2t: "Компьютермен, файлдармен және интернетпен сенімді жұмыс істейтініңізді тексереміз.",
-    s3: "Сұхбат",
-    s3t: "Қор сізге өзі хабарласып, 5–10 минуттық онлайн әңгімеге шақырады.",
-    about: "ITeachMe қоры туралы",
-    about1: "2020 жылдан бері қор мүгедектігі бар адамдарды, жастарды және әлеуметтік осал топтардағы адамдарды цифрлық мамандықтарға оқытып келеді. Бұл Қазақстанда мұндай курстарды сурдоаудармамен өткізетін алғашқы қор.",
-    n1: "алғашқы жеті маусымдағы өтінім",
-    n2: "оқушы курсты аяқтады",
-    n3: "курсты аяқтағандар жұмыс тапты",
-    all: "Барлық өрісті толтырыңыз. Жіберген соң өтінім нөмірін көресіз, ал қор сізбен телефон немесе пошта арқылы хабарласады.",
-    ask: "Өтінім бойынша сұрақтар",
-    tels: "Телефондар:",
-    mail: "Электрондық пошта:",
-    f1: "Аты-жөні",
-    f2: "Телефон",
-    f3: "Электрондық пошта",
-    f4: "Қала",
-    f5: "Бағыт",
-    pick: "Таңдаңыз",
-    f6: "Өзіңіз туралы қысқаша және не үшін оқығыңыз келетіні",
-    f7: "Жасыңыз", f8: "Білімі", f9: "Мүгедектігіңіз бар ма?", f9h: "Диагноз бен топты жазудың қажеті жоқ.",
-    g1: "Өзіңіз туралы", g2: "Сізбен қалай байланысамыз", g3: "Оқу",
-    u1: "Орта", u2: "Колледж", u3: "Жоғары", u4: "Қазір оқып жүрмін", v1: "Иә", v2: "Жоқ", v3: "Көрсеткім келмейді",
-    get: "Сіз не аласыз", r1: "Оқытушылармен тікелей онлайн сабақтар", r2: "Практика және үй тапсырмаларын талдау", r3: "Ең негізінен бастап оқыту", r4: "Портфолиоға арналған дайын жоба", r5: "Сабақтардағы сурдоаударма", r6: "Тағылымдама мен жұмысқа дайындық",
-    faq: "Жиі қойылатын сұрақтар",
-    q1: "Оқу шынымен тегін бе?", a1: "Иә, оқу үшін ақы төлеудің қажеті жоқ.",
-    q2: "Сауалнаманы толтыру жеткілікті ме?", a2: "Жоқ, бұл бірінші қадам ғана. Одан кейін компьютерлік сауаттылық тесті және қысқа онлайн сұхбат болады.",
-    q3: "Компьютерді жақсы білмеймін. Қатыса аламын ба?", a3: "Иә. Алдымен қордың тегін бейнекурсын көріңіз, содан кейін тест тапсырыңыз:",
-    q4: "Басқа қаладан немесе ауылдан оқуға бола ма?", a4: "Иә, барлық сабақ онлайн өтеді. Тек интернет керек.",
-    q5: "Сабақ қай тілде өтеді?", a5: "Қазақ және орыс тілдерінде, сурдоаудармамен.",
-    q6: "Жұмыс табуға көмектесесіздер ме?", a6: "Портфолио жинауға, алғашқы тапсырмаларға, тағылымдамаға және жұмыс іздеуге дайындалуға көмектесеміз. Қалғаны өз белсенділігіңізге байланысты.",
+    title: "ITeachMe: цифрлық мамандықтарға тегін оқыту", skip: "Бірден сауалнамаға",
+    n1: "Жоба туралы", n2: "Бағыттар", n3: "Қалай өтінім беруге болады", n4: "Мерзімі", n5: "Сұрақтар", n6: "Байланыс", apply: "Өтінім беру",
+    big: "Цифрлық мамандықты", hand: "тегін үйреніңіз", lead: "Мүгедектігі бар адамдарға, жастарға және әлеуметтік осал топтардағы адамдарға арналған онлайн курстар.",
+    ask: "Нені үйренгіңіз келеді?", more: "Қайсысын таңдарыңызды білмейсіз бе?",
+    o1: "Сайттардың дизайнын жасау", o2: "Клиенттер есебін баптау", o3: "Сайттар мен боттарды кодсыз құрастыру", o4: "Логотиптер мен афишалар жасау", o5: "Әлеуметтік желілерді жүргізу", o6: "Телефонмен видео түсіру",
+    t4: "Графикалық дизайн", t6: "Мобилография",
+    aboutH: "Жоба туралы", p1: "Біз, ITeachMe қоры, 2020 жылдан бері цифрлық мамандықтарға оқытамыз. Бұл Қазақстанда мұндай курстарды сурдоаудармамен өткізетін алғашқы қор.", p2: "Жеті маусымда бізге 7000-нан астам өтінім түсті. Курсты 900-ге жуық адам аяқтады, олардың 90%-ы жұмыс тапты.",
+    condH: "Қатысу шарттары", w1: "Бағасы", w1t: "Іріктеуден өткендердің бәріне тегін. «Шеврон» компаниясымен серіктестікте оқытамыз.", w2: "Қайда", w2t: "Онлайн, Қазақстанның кез келген қаласынан немесе ауылынан.", w3: "Тілі", w3t: "Қазақ және орыс тілдерінде, сурдоаудармамен.", w4: "Не керек", w4t: "Компьютер мен интернет. Тәжірибе қажет емес, негізінен бастаймыз.", w5: "Қалай өтеді", w5t: "Оқытушымен сабақ, үй тапсырмасы және оны талдау.",
+    choose: "Таңдау",
+    d1: "Батырманы адам бірден табуы үшін қайда қою керек? Сауалнамада неше сұрақ қалдыру керек? Осыны шешіп, экрандарды Figma-да құрастырасыз. Сурет сала білу міндетті емес. Курс соңында бір беттің немесе қарапайым қосымшаның дизайнын жасайсыз.",
+    d2: "CRM-де өтінімдер мен клиенттер сақталады: кім қоңырау шалды, кім жауап күтіп отыр, кімге қайта хабарласу керек. Сіз оны баптауды үйренесіз. Курс соңында шағын бизнеске арналған оқу CRM-ін құрастырасыз.",
+    d3: "Сайт немесе бот конструктор сияқты дайын блоктардан құралады. Мәтін мен логикаға ЖИ көмектеседі.",
+    d4: "Әлеуметтік желілерге арналған суреттерді де жасайсыз. Түс пен қаріпті таңдап, бәрін орнына қоюды үйренесіз.",
+    d5: "Жарияланым жоспары, мәтіндер, суреттер, жазылушыларға жауап. Мұның бәрі белгілі бір бизнестің парақшасы үшін.",
+    d6: "Жарық, кадр, дыбыс және монтаж. Кәдімгі телефон жеткілікті.",
+    s1: "Сауалнаманы толтырыңыз", s1t: "Тоғыз сұрақ, бес минуттай уақыт алады.", s2: "Тест тапсырыңыз", s2t: "Файлдармен және интернетпен жұмыс істей алатыныңызды тексереміз.", s3: "Бізбен сөйлесіңіз", s3t: "Өзіміз хабарласып, 5–10 минуттық онлайн сұхбатқа шақырамыз.",
+    k1: "Басталуы", k1t: "Жаңа қабылдау күнін бөлек хабарлаймыз", k2: "Оқу", k2t: "3–4 ай", k3: "Соңында", k3t: "Өз жобаңызды қорғау", help: "Толтыра алмай жатырсыз ба? Қоңырау шалыңыз:",
+    f1: "Аты-жөні", f2: "Телефон", f3: "Электрондық пошта", f4: "Қала", f5: "Бағыт", f6: "Өзіңіз туралы қысқаша және не үшін оқығыңыз келетіні", f6h: "Екі-үш сөйлем жеткілікті.", f7: "Жасыңыз", f8: "Білімі", f9: "Мүгедектігіңіз бар ма?", f9h: "Диагноз бен топты жазудың қажеті жоқ.",
+    g1: "Өзіңіз туралы", g2: "Сізбен қалай байланысамыз", pick: "Таңдаңыз", u1: "Орта", u2: "Колледж", u3: "Жоғары", u4: "Қазір оқып жүрмін", v1: "Иә", v2: "Жоқ", v3: "Көрсеткім келмейді",
     c0: "Деректеріме не болады", c1: "Кім жауапты", c2: "«ITeachMe» құзыреттерді дамыту орталығы қоғамдық қоры, БСН 200340016068, Алматы, Рысқұлбеков к-сі, 28/5.", c3: "Не жинаймыз", c4: "Аты-жөні, жасы, қала, білімі, телефон, пошта, бағыт, өзіңіз туралы және мүгедектік туралы жауабыңыз. Мүгедектік туралы жауап бермеуге болады.", c5: "Не үшін", c6: "Өтінімді қарау, сізбен хабарласу және оқуға жазу үшін.", c7: "Қайда сақталады", c8: "Google Кестеде, оны тек өтінімдермен жұмыс істейтін қызметкерлер аша алады. Google серверлері Қазақстаннан тыс жерде болуы мүмкін.", c9: "Тағы кім көреді", c10: "Ешкім: басқа компанияларға бермейміз және еш жерде жарияламаймыз.", c11: "Қанша уақыт", c12: "Қор өтінімді қарап, сіз оқып жүрген кезде. Ертерек бас тартқыңыз келсе, бізге жазыңыз, деректерді 15 жұмыс күні ішінде жоямыз:",
-    ok: "Жеке деректерімді өңдеуге келісемін",
-    send: "Өтінімді жіберу",
-    done1: "Қор оны қарап, сізбен телефон немесе пошта арқылы хабарласады.",
-    shut: "Өтінім қабылдау жабық",
-    shut1: "Жаңа қабылдауды жіберіп алмау үшін қор жаңалықтарын қадағалаңыз.",
-    org: "«ITeachMe» қоғамдық қоры",
-    addr: "Алматы, Рысқұлбеков к-сі, 28/5",
-    sending: "Жіберілуде...",
-    sent: "№{id} өтінім жіберілді",
-    fail: "Жіберу мүмкін болмады. Мәтін сақталды, қайталап көріңіз.",
-    eEmpty: "Осы өрісті толтырыңыз",
-    eDir: "Біреуін таңдаңыз",
-    eFio: "Аты-жөніңізді әріппен жазыңыз",
-    eAge: "Жасыңызды санмен жазыңыз, мысалы 25",
-    eCity: "Қаланы әріппен жазыңыз",
-    ePhone: "+7 немесе 8-ден басталатын 11 саннан тұратын нөмір керек",
-    eMail: "Мекенжайды тексеріңіз, мысалы name@example.com",
-    eOk: "Келісімсіз өтінім жіберілмейді"
+    ok: "Жеке деректерімді өңдеуге келісемін", send: "Өтінімді жіберу", done1: "Біз оны қарап, сізбен телефон немесе пошта арқылы хабарласамыз. Келесі қадам: тест.", shut: "Өтінім қабылдау жабық", shut1: "Жаңа қабылдауды жіберіп алмау үшін қор жаңалықтарын қадағалаңыз.",
+    q1: "Компьютерді жақсы білмеймін. Қатыса аламын ба?", a1: "Иә. Алдымен тегін бейнекурсымызды көріңіз, содан кейін тест тапсырыңыз:", q2: "Курс соңында не болады?", a2: "Өз жобаңызды қорғайсыз, ол портфолиоңызда қалады. Сегізінші қабылдауда үздік түлектерді Астанаға марапаттауға апарады, жол, тұру және тамақ ақысы төленген. Жаңа қабылдаудың шарттарын бөлек хабарлаймыз.", q3: "Сұхбатта не сұрайды?", a3: "Не үшін оқығыңыз келетінін, айналысуға дайынсыз ба және қатыса аласыз ба, соны сұраймыз.", q4: "Жұмыс табуға көмектесесіздер ме?", a4: "Түйіндеме, портфолио және жұмыс сұхбатына дайындыққа, сондай-ақ алғашқы тапсырыстар мен тағылымдамаларға көмектесеміз. Жұмыс орнына кепілдік бермейміз: бұл өзіңізге де байланысты.",
+    org: "«ITeachMe» қоғамдық қоры", addr: "Алматы, Рысқұлбеков к-сі, 28/5",
+    sending: "Жіберілуде...", sent: "№{id} өтінім жіберілді", fail: "Жіберу мүмкін болмады. Мәтін сақталды, қайталап көріңіз.", eAll: "Белгіленген өрістерді тексеріңіз: {n}",
+    eEmpty: "Осы өрісті толтырыңыз", eDir: "Біреуін таңдаңыз", eFio: "Аты-жөніңізді әріппен жазыңыз", eAge: "Жасыңызды санмен жазыңыз, мысалы 25", eCity: "Қаланы әріппен жазыңыз",
+    ePhone: "+7 немесе 8-ден басталатын 11 саннан тұратын нөмір керек", eMail: "Мекенжайды тексеріңіз, мысалы name@example.com", eOk: "Келісімсіз өтінім жіберілмейді"
   }
 };
-const parts = document.querySelectorAll('[data-t]');
+// список в анкете собираем из тех же слов, что на первом экране: «Вести соцсети (SMM)»
+el('direction').insertAdjacentHTML('beforeend', DIRS.map((d, i) => `<option value="${d}" data-dirn="${i + 1}"></option>`).join(''));
+const parts = all('[data-t]'), NAMES = { 4: 't4', 6: 't6' };
 parts.forEach(e => TEXT.ru[e.dataset.t] = e.textContent);   // запоминаем русский со страницы
 
 let lang = 'ru', doneId = 0;
 try { if (TEXT[localStorage.getItem('lang')]) lang = localStorage.getItem('lang'); } catch {}
-const t = key => TEXT[lang][key];
-const langs = document.querySelectorAll('#switch button');
-
+const t = (key, v = {}) => TEXT[lang][key].replace(/\{(\w+)\}/g, (_, k) => v[k]);
 function setLang(l) {
   lang = l;
   try { localStorage.setItem('lang', l); } catch {}
   document.documentElement.lang = l === 'kz' ? 'kk' : l;
   el('lang').value = l;
-  langs.forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  all('#switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   parts.forEach(e => e.textContent = t(e.dataset.t));
+  all('[data-dirn]').forEach(o => o.textContent = `${t('o' + o.dataset.dirn)} (${NAMES[o.dataset.dirn] ? t(NAMES[o.dataset.dirn]) : o.value})`);
   FIELDS.forEach(id => { if (el('e-' + id).textContent) show(id, problem(id)); });   // ошибки тоже переводим
   el('msg').textContent = '';
-  if (doneId) el('done-text').textContent = t('sent').replace('{id}', doneId);
+  if (doneId) el('done-text').textContent = t('sent', { id: doneId });
 }
+el('lang').onchange = e => setLang(e.target.value);
+all('#switch button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 
-// ПРИЁМ. Галочка стоит в CRM. Нет связи: считаем, что открыт, а сервер всё равно проверит сам
-function shut() { if (!doneId) { el('form').hidden = el('note').hidden = true; el('shut').hidden = false; } }
-async function askCrm() {
-  try { if ((await (await fetch(URL_SKRIPTA)).json()).open === false) shut(); } catch {}
+// ВЫБОР НАПРАВЛЕНИЯ. Меняется сразу везде: кнопки сверху, картинка на мониторе, список в анкете
+function choose(dir) {
+  const n = DIRS.indexOf(dir) + 1;
+  all('[name=pick]').forEach(r => { r.checked = r.value === dir; r.parentNode.classList.toggle('on', r.checked); });
+  el('direction').value = dir;
+  if (dir) show('direction', '');
+  if (el('screen').getAttribute('href') !== '#a' + n) {
+    el('screen').setAttribute('href', '#a' + n);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) el('screen').animate([{ opacity: 0 }, { opacity: 1 }], 250);
+  }
 }
+all('[name=pick]').forEach(r => r.onchange = () => choose(r.value));
+all('[data-dir]').forEach(a => a.addEventListener('click', () => choose(a.dataset.dir)));
+el('direction').onchange = e => choose(e.target.value);
+
+// Меню на узком экране
+const menu = on => { el('bar').classList.toggle('open', on); el('burger').setAttribute('aria-expanded', on); };
+el('burger').onclick = () => menu(!el('bar').classList.contains('open'));
+document.addEventListener('click', e => { if (!el('bar').contains(e.target) || e.target.closest('#bar a')) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && el('bar').classList.contains('open')) { menu(false); el('burger').focus(); } });
+
+// Кнопка внизу телефона: только пока на экране нет другой кнопки записи и самой анкеты
+const seen = new Set(), watch = new IntersectionObserver(list => {
+  list.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target));
+  el('cta').classList.toggle('on', !seen.size);
+});
+[el('pick'), el('heroGo'), el('apply')].forEach(x => watch.observe(x));
 
 // Что не так с полем. Пустая строка значит «всё хорошо»
 function problem(id) {
@@ -748,51 +520,35 @@ function problem(id) {
   if (id === 'email' && !/^[^\s@]+@[^\s@]+\.\p{L}{2,}$/u.test(v)) return t('eMail');
   return '';
 }
-function show(id, text) {
-  el('e-' + id).textContent = text;
-  el(id).setAttribute('aria-invalid', text ? 'true' : 'false');
+function show(id, text) { el('e-' + id).textContent = text; el(id).setAttribute('aria-invalid', text ? 'true' : 'false'); }
+FIELDS.forEach(id => {
+  el(id).addEventListener('input', () => { show(id, ''); el('msg').textContent = ''; });                         // начал исправлять: ошибку убираем
+  el(id).addEventListener('blur', () => { if (id !== 'consent' && el(id).value.trim()) show(id, problem(id)); });   // дописал поле: сразу проверяем
+});
+
+// ПРИЁМ. Открыт он или нет, решает тумблер в CRM. Нет связи: считаем, что открыт, а сервер всё равно проверит сам
+function shut() { if (!doneId) { el('form').hidden = true; el('shut').hidden = false; } }
+async function askCrm() {
+  try { if ((await (await fetch(URL_SKRIPTA)).json()).open === false) shut(); } catch {}
 }
-
-el('lang').onchange = e => setLang(e.target.value);         // список на телефоне
-langs.forEach(b => b.onclick = () => setLang(b.dataset.l));   // тумблер на компьютере
-
-// Меню на узком экране: открыть, закрыть. Закрывается само после выбора, по Esc и по нажатию мимо
-const bar = document.querySelector('.bar');
-const menu = on => { bar.classList.toggle('open', on); el('burger').setAttribute('aria-expanded', on); };
-el('burger').onclick = () => menu(!bar.classList.contains('open'));
-document.addEventListener('click', e => { if (!bar.contains(e.target) || e.target.closest('.bar a')) menu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); el('burger').focus(); } });
-
-// Начал исправлять поле: убираем ошибку
-FIELDS.forEach(id => el(id).addEventListener('input', () => show(id, '')));
-
-// Кнопка в карточке направления сразу выбирает его в форме
-document.querySelectorAll('[data-dir]').forEach(a => a.onclick = () => { el('direction').value = a.dataset.dir; show('direction', ''); });
 
 el('form').onsubmit = async e => {
   e.preventDefault();
   FIELDS.forEach(id => show(id, problem(id)));
-  const bad = FIELDS.find(problem);
-  if (bad) { el(bad).focus(); return; }
-  if (!URL_SKRIPTA.startsWith('https://')) { el('msg').textContent = 'Форма не подключена: впиши адрес приёма в URL_SKRIPTA'; return; }
-
-  el('send').disabled = true;                 // защита от двойного нажатия
-  el('send').textContent = t('sending');
-  el('msg').textContent = '';
+  const bad = FIELDS.filter(problem);
+  if (bad.length) { el('msg').textContent = t('eAll', { n: bad.length }); el(bad[0]).focus(); return; }
+  el('send').disabled = true; el('send').textContent = t('sending'); el('msg').textContent = '';   // защита от двойного нажатия
   try {
-    const r = await fetch(URL_SKRIPTA, { method: 'POST', body: new URLSearchParams(new FormData(el('form'))) });
-    const a = await r.json();
+    const res = await fetch(URL_SKRIPTA, { method: 'POST', body: new URLSearchParams(new FormData(el('form'))) });
+    const a = await res.json();
     if (a.ok) {
-      doneId = a.id;
-      el('done-text').textContent = t('sent').replace('{id}', a.id);
-      el('form').reset(); el('form').hidden = true; el('done').hidden = false; el('done').focus();
-    } else if (a.closed) { shut(); el('shut').focus(); }   // приём закрыли, пока человек писал
+      doneId = a.id; el('done-text').textContent = t('sent', { id: a.id });
+      el('form').reset(); choose(''); el('form').hidden = true; el('done').hidden = false; el('done').focus();
+      [...el('steps').children].forEach((li, i) => li.classList.toggle('now', i === 1));   // «вы здесь» переходит на тест
+    } else if (a.closed) { shut(); el('shut').focus(); }                                     // приём закрыли, пока человек писал
     else el('msg').textContent = a.error;
-  } catch {
-    el('msg').textContent = t('fail');
-  }
-  el('send').disabled = false;
-  el('send').textContent = t('send');
+  } catch { el('msg').textContent = t('fail'); }
+  el('send').disabled = false; el('send').textContent = t('send');
 };
 
 // КНОПКА CRM. Появляется только в браузере сотрудника, который перешёл сюда из самой CRM.
@@ -808,14 +564,15 @@ async function staff() {
     if (sum !== CRM_SUM) { if (!from) localStorage.removeItem('crm'); return; }
     localStorage.setItem('crm', url);
     const a = document.createElement('a');
-    a.className = 'crm'; a.href = url; a.textContent = 'CRM';
-    el('switch').after(a);
+    a.className = 'btn crm'; a.href = url; a.textContent = 'CRM';
+    el('switch').after(a); el('bar').classList.add('own');
   } catch {}
 }
 staff();
 
-if (lang !== 'ru') setLang(lang);
+setLang(lang);
 askCrm();
 </script>
+
 </body>
 </html>
